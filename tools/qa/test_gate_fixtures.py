@@ -189,11 +189,39 @@ def test_fixture_multiview_tint_and_hair_gates():
                 ],
             }
         ]), encoding="utf-8")
+        cm = Path(td) / "cache_manifest.json"
+        cm.write_text(json.dumps({
+            "browser_version": "159.0", "toon_js_sha256_12": "0123456789ab", "export_scale": 1.87,
+            "cast_palette": {"sam": {"top": "#f2be35", "wardrobe": {"arms": "sleeve_full"}}},
+        }), encoding="utf-8")
         rm = Path(td) / "render.json"
         rm.write_text(json.dumps({"face_tint_map": {"angry": "#ff0000"}}), encoding="utf-8")
-        res = qa_cast.run_cast_qa(frames_json=str(fj), render_meta=str(rm), fps=30)
+        pr = Path(td) / "probe.json"
+        pr.write_text(json.dumps([
+            {"char": "mia", "view": "V3R", "face_card_visible": True, "face_fill_p05": 210.0, "mark_coverage": 0.22, "brow_clearance_u": 2.0}
+        ]), encoding="utf-8")
+        pl = Path(td) / "perf_log.json"
+        pl.write_text(json.dumps({
+            "view_swaps": [
+                {"t": 1.0, "from": "V0", "to": "V1R", "crossfade": True, "frames": 2},
+                {"t": 1.2, "from": "V1R", "to": "V2R", "crossfade": False, "frames": 0},
+            ]
+        }), encoding="utf-8")
+        res = qa_cast.run_cast_qa(frames_json=str(fj), cache_manifest=str(cm), render_meta=str(rm), fps=30, probe_json=str(pr), perf_log_json=str(pl))
         m = _failing_metrics(res)
-        for expect in ("back_view_no_face_violations", "view_bucket_mismatches", "hair_brow_clearance_violations", "face_tint_luma_violations"):
+        for expect in (
+            "back_view_no_face_violations",
+            "view_bucket_mismatches",
+            "hair_brow_clearance_violations",
+            "face_tint_luma_violations",
+            "limb_wardrobe_complete",
+            "face_fill_p05_violations",
+            "emotion_mark_coverage_gt_15pct",
+            "probe_brow_clearance_violations",
+            "probe_back_view_face_visible",
+            "view_swap_rapid_lt_0_5s",
+            "view_swap_missing_crossfade",
+        ):
             _assert(expect in m, f"expected {expect} to fail, got {m}")
     print("PASS test_fixture_multiview_tint_and_hair_gates")
 

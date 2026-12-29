@@ -4,24 +4,62 @@
 
 export const VIEW_BUCKETS = ['V0', 'V1L', 'V1R', 'V2L', 'V2R', 'V3L', 'V3R', 'V4'];
 export const BACK_VIEWS = new Set(['V3L', 'V3R', 'V4']);
+export const HYSTERESIS_DEG = 5.0;
+export const CROSSFADE_FRAMES = 2;
+const BUCKET_LIMITS = [22.5, 67.5, 112.5, 157.5, 180.0];
 
 const wrap180 = (deg) => {
   let d = ((deg + 180) % 360 + 360) % 360 - 180;
   return d === -180 ? 180 : d;
 };
 
-/** Multi-view bucket resolver (CAST_SPEC §8): facing vs camera horizontal angle. */
-export function setView(facingDeg, camPos, charPos) {
+export function faceViewForBucket(bucket) {
+  if (BACK_VIEWS.has(bucket)) return null;
+  if (bucket === 'V0') return 'front';
+  if (bucket === 'V1L' || bucket === 'V1R') return 'q';
+  return 'side';
+}
+
+/** Multi-view bucket resolver (CAST_SPEC v2.1 §8.1/§8.3):
+ *  rel = wrap180(atan2(cam.x - char.x, cam.z - char.z) - char.facingDeg) */
+export function setView(facingDeg, camPos, charPos, prevState = null) {
   const camDirDeg = (Math.atan2(camPos[0] - charPos[0], camPos[2] - charPos[2]) * 180) / Math.PI;
-  const relDeg = wrap180(facingDeg - camDirDeg);
+  const relDeg = wrap180(camDirDeg - facingDeg);
   const a = Math.abs(relDeg);
-  let bucket = 'V0';
-  if (a <= 22.5) bucket = 'V0';
-  else if (a <= 67.5) bucket = relDeg < 0 ? 'V1L' : 'V1R';
-  else if (a <= 112.5) bucket = relDeg < 0 ? 'V2L' : 'V2R';
-  else if (a <= 157.5) bucket = relDeg < 0 ? 'V3L' : 'V3R';
-  else bucket = 'V4';
-  return { bucket, showFace: !BACK_VIEWS.has(bucket), relDeg: Math.round(relDeg * 10) / 10 };
+  let idx = 4;
+  for (let i = 0; i < BUCKET_LIMITS.length; i++) {
+    if (a < BUCKET_LIMITS[i]) { idx = i; break; }
+  }
+  if (prevState && prevState.bucketIdx != null && idx !== prevState.bucketIdx) {
+    const lower = idx === 0 ? 0 : BUCKET_LIMITS[idx - 1];
+    const upper = BUCKET_LIMITS[idx];
+    if (Math.abs(a - lower) < HYSTERESIS_DEG || Math.abs(a - upper) < HYSTERESIS_DEG) {
+      idx = prevState.bucketIdx;
+    }
+  }
+  const side = relDeg < 0 ? 'L' : 'R';
+  const bucket = idx === 0 || idx === 4 ? `V${idx}` : `V${idx}${side}`;
+  return {
+    bucket,
+    bucketIdx: idx,
+    side: idx === 0 || idx === 4 ? null : side,
+    faceView: faceViewForBucket(bucket),
+    showFace: !BACK_VIEWS.has(bucket),
+    relDeg: Math.round(relDeg * 10) / 10,
+  };
+}
+
+/** On-demand export helper (CAST_SPEC v2.1 §8.5): union of shots.json views_used. */
+export function collectViewsUsed(shotsDoc) {
+  const s = new Set();
+  for (const sh of (shotsDoc && shotsDoc.shots) || []) {
+    for (const v of sh.views_used || []) if (VIEW_BUCKETS.includes(v)) s.add(v);
+  }
+  return s.size ? [...s].sort() : [...VIEW_BUCKETS];
+}
+
+export function viewCacheKey({ toonHash, specHash, poseKey, viewBucket, kind, browserVersion, kitVersion = '2.5', exportScale = 1.87 }) {
+  return [toonHash, specHash, poseKey, viewBucket, kind, browserVersion, kitVersion, exportScale].join('|');
 }
 
 export const isFaceVisibleForView = (bucket) => !BACK_VIEWS.has(bucket);
@@ -105,17 +143,23 @@ export function drawBackHair(g, style, hcx, hcy, color = '#2b1d1c') {
   g.restore();
 }
 
-// ---------------- 3. Emotion Marks & Optional Capped Tints (D2a) ----------------
+// ---------------- 3. Emotion Marks (8 Types) & Optional Capped Tints (D2a) ----------------
 export const EMOTION_VARIANTS = {
-  angry:       { mark: 'anger_vein', color: '#e03e3e', tint: '#FFE5E5', satPct: 10.2, luma255: 235 },
-  scared:      { mark: 'sweat_drop', color: '#4da6ff', tint: '#E8EEF5', satPct: 5.3,  luma255: 237 },
-  sick:        { mark: 'green_cheek', color: '#7cc46b', tint: '#E8F0E0', satPct: 6.7, luma255: 237 },
-  embarrassed: { mark: 'pink_blush', color: '#f28ca6', tint: '#FDE8EC', satPct: 8.3,  luma255: 238 },
-  tired:       { mark: 'undereye_grey', color: '#9aa0a8', tint: '#EDEDED', satPct: 0.0, luma255: 237 },
-  laugh:       { mark: 'pink_blush', color: '#f28ca6', tint: null, satPct: 0.0, luma255: 255 },
-  shock:       { mark: 'none', color: null, tint: null, satPct: 0.0, luma255: 255 },
+  angry:       { mark: 'anger_vein',  color: '#e03e3e', tint: '#FFECEC', satPct: 7.5, luma255: 240 },
+  scared:      { mark: 'sweat_drop',  color: '#4da6ff', tint: '#E8EEF5', satPct: 5.3, luma255: 237 },
+  nervous:     { mark: 'sweat_drop',  color: '#4da6ff', tint: null,      satPct: 0.0, luma255: 255 },
+  sick:        { mark: 'sick_patches',color: '#7cc46b', tint: '#E8F0E0', satPct: 6.7, luma255: 237 },
+  embarrassed: { mark: 'blush',       color: '#f28ca6', tint: '#FFECEC', satPct: 7.5, luma255: 240 },
+  shy:         { mark: 'blush',       color: '#f28ca6', tint: null,      satPct: 0.0, luma255: 255 },
+  tired:       { mark: 'undereye',    color: '#9aa0a8', tint: '#EDEDED', satPct: 0.0, luma255: 237 },
+  laugh:       { mark: 'blush',       color: '#f28ca6', tint: null,      satPct: 0.0, luma255: 255 },
+  awe:         { mark: 'sparkle',     color: '#bfe6ff', tint: null,      satPct: 0.0, luma255: 255 },
+  wince:       { mark: 'wince_lines', color: '#2e1a0e', tint: null,      satPct: 0.0, luma255: 255 },
+  sad:         { mark: 'tear',        color: '#4da6ff', tint: null,      satPct: 0.0, luma255: 255 },
+  shock:       { mark: 'none',        color: null,      tint: null,      satPct: 0.0, luma255: 255 },
 };
 
+/** Marks draw ABOVE face fill and BELOW eyes/brows/mouth (CAST_SPEC v2.1 §6.2.1). */
 export function drawEmotionMark(g, expr, hcx, hcy, phase = 0) {
   const v = EMOTION_VARIANTS[expr];
   if (!v || !v.mark || v.mark === 'none') return;
@@ -126,19 +170,42 @@ export function drawEmotionMark(g, expr, hcx, hcy, phase = 0) {
     for (const [dx, dy] of [[-10, -10], [10, -10], [-10, 10], [10, 10]]) {
       g.beginPath(); g.moveTo(x + dx * 0.4, y + dy * 0.4); g.lineTo(x + dx, y + dy); g.stroke();
     }
-  } else if (v.mark === 'sweat_drop') {
-    const x = hcx + 68, y = hcy - 30 + (phase % 2) * 8;
+  } else if (v.mark === 'sweat_drop' || v.mark === 'tear') {
+    const x = v.mark === 'tear' ? hcx + 36 : hcx + 68;
+    const y = (v.mark === 'tear' ? hcy + 20 : hcy - 30) + (phase % 2) * 8;
     g.fillStyle = v.color; g.strokeStyle = '#1b4f85'; g.lineWidth = 3.5;
     g.beginPath(); g.moveTo(x, y - 16); g.quadraticCurveTo(x + 12, y + 6, x, y + 14); g.quadraticCurveTo(x - 12, y + 6, x, y - 16);
     g.fill(); g.stroke();
-  } else if (v.mark === 'pink_blush' || v.mark === 'green_cheek') {
+  } else if (v.mark === 'blush' || v.mark === 'sick_patches') {
     g.fillStyle = v.color; g.globalAlpha = 0.55;
     for (const s of [-1, 1]) { g.beginPath(); g.ellipse(hcx + s * 52, hcy + 26, 18, 10, 0, 0, Math.PI * 2); g.fill(); }
-  } else if (v.mark === 'undereye_grey') {
+  } else if (v.mark === 'undereye') {
     g.strokeStyle = v.color; g.lineWidth = 4; g.lineCap = 'round';
     for (const s of [-1, 1]) { g.beginPath(); g.arc(hcx + s * 32, hcy + 14, 14, 0.2, Math.PI - 0.2); g.stroke(); }
+  } else if (v.mark === 'sparkle') {
+    g.fillStyle = v.color;
+    for (const [dx, dy, r] of [[62, -48, 12], [78, -28, 7]]) {
+      g.beginPath();
+      g.moveTo(hcx + dx, hcy + dy - r); g.lineTo(hcx + dx + r * 0.3, hcy + dy - r * 0.3);
+      g.lineTo(hcx + dx + r, hcy + dy); g.lineTo(hcx + dx + r * 0.3, hcy + dy + r * 0.3);
+      g.lineTo(hcx + dx, hcy + dy + r); g.lineTo(hcx + dx - r * 0.3, hcy + dy + r * 0.3);
+      g.lineTo(hcx + dx - r, hcy + dy); g.lineTo(hcx + dx - r * 0.3, hcy + dy - r * 0.3);
+      g.closePath(); g.fill();
+    }
+  } else if (v.mark === 'wince_lines') {
+    g.strokeStyle = v.color; g.lineWidth = 3.5; g.lineCap = 'round';
+    for (const dy of [-8, 0, 8]) {
+      g.beginPath(); g.moveTo(hcx + 52, hcy + dy); g.lineTo(hcx + 68, hcy + dy * 1.4); g.stroke();
+    }
   }
   g.restore();
+}
+
+/** Distinct per-view face geometry descriptor (CAST_SPEC v2.1 §8.2: 'front'|'q'|'side'). */
+export function faceGeometryForView(view = 'front') {
+  if (view === 'side') return { eyes: 1, brows: 1, mouth: 'profile_line_jaw', farScale: 0.0 };
+  if (view === 'q') return { eyes: 2, brows: 2, mouth: 'arc_3q', farScale: 0.62 };
+  return { eyes: 2, brows: 2, mouth: 'full', farScale: 1.0 };
 }
 
 // ---------------- 4. Full-Body Pose Library (28 Poses) ----------------

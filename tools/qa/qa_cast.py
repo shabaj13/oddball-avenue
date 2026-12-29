@@ -24,16 +24,17 @@ def _wrap180(deg: float) -> float:
 
 
 def _expected_bucket(facing_deg: float, cam_pos, actor_pos) -> str:
+    """CAST_SPEC v2.1 §8.1: rel = wrap180(to_cam - facing)."""
     cam_dir = math.degrees(math.atan2(cam_pos[0] - actor_pos[0], cam_pos[2] - actor_pos[2]))
-    rel = _wrap180(facing_deg - cam_dir)
+    rel = _wrap180(cam_dir - facing_deg)
     a = abs(rel)
-    if a <= 22.5:
+    if a < 22.5:
         return "V0"
-    if a <= 67.5:
+    if a < 67.5:
         return "V1L" if rel < 0 else "V1R"
-    if a <= 112.5:
+    if a < 112.5:
         return "V2L" if rel < 0 else "V2R"
-    if a <= 157.5:
+    if a < 157.5:
         return "V3L" if rel < 0 else "V3R"
     return "V4"
 
@@ -91,7 +92,7 @@ def _iter_placements(frames_data):
                 yield fnum, act
 
 
-def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_json=None, fps: int = 30) -> dict:
+def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_json=None, fps: int = 30, probe_json=None, perf_log_json=None) -> dict:
     checks = []
     cm = _load(cache_manifest)
     rm = _load(render_meta)
@@ -229,6 +230,41 @@ def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_j
                 bad_tints.append(f"{expr}:{hex_col}")
         checks.append(_chk("D2a", "face_tint_luma_violations", len(bad_tints), "0 (luma>=235, sat<=20%)" + (f" bad={bad_tints}" if bad_tints else ""), len(bad_tints) == 0))
 
+    # 5. D1a limb wardrobe completeness check (default full coverage unless explicitly bare)
+    if isinstance(cm, dict) and isinstance(cm.get("cast_palette"), dict):
+        incomplete = []
+        for who, spec in cm["cast_palette"].items():
+            if not isinstance(spec, dict):
+                continue
+            w = spec.get("wardrobe")
+            if isinstance(w, dict) and not spec.get("bare_limbs"):
+                if not all(w.get(k) for k in ("arms", "legs", "feet")):
+                    incomplete.append(who)
+        if any(isinstance(v, dict) and "wardrobe" in v for v in cm["cast_palette"].values()):
+            checks.append(_chk("D1a", "limb_wardrobe_complete", len(incomplete) == 0, "sleeve_full+pants_full+shoes unless bare", len(incomplete) == 0))
+
+    # 6. probe.json per-face checks (CAST_SPEC v2.1 §6: face_fill_p05, mark_coverage, brow_clearance_u, back view)
+    probe = _load(probe_json)
+    if probe is not None:
+        items = probe if isinstance(probe, list) else (probe.get("probes") or [probe])
+        fill_fails = sum(1 for p in items if isinstance(p, dict) and p.get("face_card_visible", True) and isinstance(p.get("face_fill_p05"), (int, float)) and float(p["face_fill_p05"]) < 235.0)
+        mark_warns = sum(1 for p in items if isinstance(p, dict) and isinstance(p.get("mark_coverage"), (int, float)) and float(p["mark_coverage"]) > 0.15)
+        brow_fails = sum(1 for p in items if isinstance(p, dict) and isinstance(p.get("brow_clearance_u"), (int, float)) and float(p["brow_clearance_u"]) < 6.0)
+        back_vis_fails = sum(1 for p in items if isinstance(p, dict) and p.get("view") in BACK_VIEWS and p.get("face_card_visible") is True)
+        checks.append(_chk("D2", "face_fill_p05_violations", fill_fails, "0 (>= 235/255)", fill_fails == 0))
+        checks.append(_chk("D2a", "emotion_mark_coverage_gt_15pct", mark_warns, "0 (<= 15% face bbox)", mark_warns == 0, strict_only=True))
+        checks.append(_chk("D1", "probe_brow_clearance_violations", brow_fails, "0 (>= 6 U)", brow_fails == 0))
+        checks.append(_chk("D6", "probe_back_view_face_visible", back_vis_fails, "0 (V3/V4 hide face)", back_vis_fails == 0))
+
+    # 7. perf_log.json view-swap spacing & 2-frame crossfade checks (CAST_SPEC v2.1 §8.3)
+    plog = _load(perf_log_json)
+    if isinstance(plog, dict) and isinstance(plog.get("view_swaps"), list):
+        swaps = sorted([s for s in plog["view_swaps"] if isinstance(s, dict) and isinstance(s.get("t"), (int, float))], key=lambda s: float(s["t"]))
+        rapid_swaps = sum(1 for a, b in zip(swaps, swaps[1:]) if (float(b["t"]) - float(a["t"])) < 0.5)
+        bad_xfade = sum(1 for s in swaps if not s.get("crossfade") or int(s.get("frames", 0)) < 2)
+        checks.append(_chk("D6", "view_swap_rapid_lt_0_5s", rapid_swaps, "0 (<= 1 swap per 0.5 s)", rapid_swaps == 0))
+        checks.append(_chk("D6", "view_swap_missing_crossfade", bad_xfade, "0 (2-frame crossfade)", bad_xfade == 0))
+
     return {
         "domain": "cast",
         "checks": checks,
@@ -242,10 +278,12 @@ if __name__ == "__main__":
     ap.add_argument("--cache-manifest")
     ap.add_argument("--render-meta")
     ap.add_argument("--shots")
+    ap.add_argument("--probe")
+    ap.add_argument("--perf-log")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--out")
     a = ap.parse_args()
-    res = run_cast_qa(a.frames_json, a.cache_manifest, a.render_meta, a.shots, a.fps)
+    res = run_cast_qa(a.frames_json, a.cache_manifest, a.render_meta, a.shots, a.fps, a.probe, a.perf_log)
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))

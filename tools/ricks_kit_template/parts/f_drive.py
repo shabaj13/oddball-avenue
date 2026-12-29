@@ -10,21 +10,35 @@ NOCEIL = [o for o in S.objects if o.name.startswith('NOCEIL')]
 CS = 1.05
 FACE_Z_OFFSET = 0.012  # 12 mm along camera-facing card normal (zero z-fighting!)
 BACK_VIEWS = {'V3L', 'V3R', 'V4'}
+VIEW_BUCKET_LIMITS = [22.5, 67.5, 112.5, 157.5, 180.0]
+HYSTERESIS_DEG = 5.0
+CROSSFADE_FRAMES = 2
+ACTOR_VIEW_STATE = {}
 IMG_CACHE = {}
 
 def _wrap180(deg):
     d = ((deg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0
     return 180.0 if d == -180.0 else d
 
-def _pick_view_bucket(facing_deg, cam_pos, actor_pos):
+def _pick_view_bucket(facing_deg, cam_pos, actor_pos, state=None):
+    """CAST_SPEC v2.1 §8.3: rel = wrap180(to_cam - facing) with 5 deg hysteresis."""
     cam_dir = math.degrees(math.atan2(cam_pos[0] - actor_pos[0], cam_pos[2] - actor_pos[2]))
-    rel = _wrap180(facing_deg - cam_dir)
+    rel = _wrap180(cam_dir - facing_deg)
     a = abs(rel)
-    if a <= 22.5: return 'V0'
-    if a <= 67.5: return 'V1L' if rel < 0 else 'V1R'
-    if a <= 112.5: return 'V2L' if rel < 0 else 'V2R'
-    if a <= 157.5: return 'V3L' if rel < 0 else 'V3R'
-    return 'V4'
+    idx = 4
+    for i, lim in enumerate(VIEW_BUCKET_LIMITS):
+        if a < lim:
+            idx = i
+            break
+    if state and state.get('bucket') is not None and idx != state['bucket']:
+        lower = 0.0 if idx == 0 else VIEW_BUCKET_LIMITS[idx - 1]
+        upper = VIEW_BUCKET_LIMITS[idx]
+        if abs(a - lower) < HYSTERESIS_DEG or abs(a - upper) < HYSTERESIS_DEG:
+            idx = state['bucket']
+    if idx in (0, 4):
+        return f'V{idx}', idx
+    side = 'L' if rel < 0 else 'R'
+    return f'V{idx}{side}', idx
 
 def _load_img(fname, used):
     path = os.path.join(DATA, 'cards', fname)
@@ -79,10 +93,19 @@ def apply(f, st):
         slot['b_real'].scale = (bw, bh, 1.0)
         slot['b_mir'].location = (bx, -by - 2.0 * ay, 0.0)
         slot['b_mir'].scale = (bw, -bh, 1.0)
-        # Multi-view card swap (CAST_SPEC §8, Option A): backward-compatible with single-view frames.json
+        # Multi-view card swap with 5 deg hysteresis + 2-frame crossfade state (CAST_SPEC v2.1 §8.3)
+        actor_key = a.get('who') or f'slot_{i}'
+        st_v = ACTOR_VIEW_STATE.setdefault(actor_key, {'bucket': None, 'view': None, 'prev_view': None, 'xfade': 0})
         view_bucket = a.get('view')
         if view_bucket is None and 'facing_deg' in a:
-            view_bucket = _pick_view_bucket(float(a['facing_deg']), C['pos'], (ax, ay, az))
+            view_bucket, b_idx = _pick_view_bucket(float(a['facing_deg']), C['pos'], (ax, ay, az), st_v)
+            if st_v['bucket'] is not None and b_idx != st_v['bucket']:
+                st_v['prev_view'] = st_v['view']
+                st_v['xfade'] = CROSSFADE_FRAMES
+            st_v['bucket'] = b_idx
+            st_v['view'] = view_bucket
+        if st_v['xfade'] > 0:
+            st_v['xfade'] -= 1
         views_map = a.get('viewFiles') or {}
         body_file = views_map.get(view_bucket, a['bodyFile']) if view_bucket else a['bodyFile']
         bi = _load_img(body_file, used)

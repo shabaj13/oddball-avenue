@@ -643,6 +643,8 @@ def main():
     ap.add_argument("--frames-json")
     ap.add_argument("--cache-manifest")
     ap.add_argument("--cam-log")
+    ap.add_argument("--probe")
+    ap.add_argument("--perf-log")
     ap.add_argument("--twist-sec", type=float)
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--motion-script", default=str(DEFAULT_MOTION_QA))
@@ -672,7 +674,7 @@ def main():
         run_section("audio", lambda: qa_audio.run_audio_qa(a.video)),
         run_section("look", lambda: qa_look.run_look_qa(a.video, a.fps, luma_min, luma_max, hard_min, hard_max, a.frames_json)),
         run_section("still", lambda: qa_still.run_still_qa(a.video, a.sheet, True, a.frames_json)),
-        run_section("cast", lambda: qa_cast.run_cast_qa(a.frames_json, a.cache_manifest, a.render_meta, a.shots, a.fps)),
+        run_section("cast", lambda: qa_cast.run_cast_qa(a.frames_json, a.cache_manifest, a.render_meta, a.shots, a.fps, a.probe, a.perf_log)),
         run_section("camera", lambda: qa_camera.run_camera_qa(a.cam_log, a.fps, a.frames_json)),
         run_section(
             "manifests",
