@@ -178,6 +178,7 @@ def test_fixture_multiview_tint_and_hair_gates():
         fj.write_text(json.dumps([
             {
                 "f": 0,
+                "sid": "s1",
                 "cam": {"pos": [0, 1.5, 5]},
                 "actors": [
                     {
@@ -189,13 +190,16 @@ def test_fixture_multiview_tint_and_hair_gates():
                 ],
             }
         ]), encoding="utf-8")
+        sh = Path(td) / "shots.json"
+        sh.write_text(json.dumps({"shots": [{"id": "s1", "views_used": ["V0"]}]}), encoding="utf-8")
         cm = Path(td) / "cache_manifest.json"
         cm.write_text(json.dumps({
             "browser_version": "159.0", "toon_js_sha256_12": "0123456789ab", "export_scale": 1.87,
+            "total_unique_cards": 1800, "export_seconds": 1800.0,
             "cast_palette": {"sam": {"top": "#f2be35", "wardrobe": {"arms": "sleeve_full"}}},
         }), encoding="utf-8")
         rm = Path(td) / "render.json"
-        rm.write_text(json.dumps({"face_tint_map": {"angry": "#ff0000"}}), encoding="utf-8")
+        rm.write_text(json.dumps({"face_tint_map": {"angry": "#ff0000"}, "views_exported": ["V0"]}), encoding="utf-8")
         pr = Path(td) / "probe.json"
         pr.write_text(json.dumps([
             {"char": "mia", "view": "V3R", "face_card_visible": True, "face_fill_p05": 210.0, "mark_coverage": 0.22, "brow_clearance_u": 2.0}
@@ -207,7 +211,7 @@ def test_fixture_multiview_tint_and_hair_gates():
                 {"t": 1.2, "from": "V1R", "to": "V2R", "crossfade": False, "frames": 0},
             ]
         }), encoding="utf-8")
-        res = qa_cast.run_cast_qa(frames_json=str(fj), cache_manifest=str(cm), render_meta=str(rm), fps=30, probe_json=str(pr), perf_log_json=str(pl))
+        res = qa_cast.run_cast_qa(frames_json=str(fj), cache_manifest=str(cm), render_meta=str(rm), shots_json=str(sh), fps=30, probe_json=str(pr), perf_log_json=str(pl))
         m = _failing_metrics(res)
         for expect in (
             "back_view_no_face_violations",
@@ -221,6 +225,10 @@ def test_fixture_multiview_tint_and_hair_gates():
             "probe_back_view_face_visible",
             "view_swap_rapid_lt_0_5s",
             "view_swap_missing_crossfade",
+            "views_used_valid",
+            "views_exported_complete",
+            "card_count_budget",
+            "export_time_budget_min",
         ):
             _assert(expect in m, f"expected {expect} to fail, got {m}")
     print("PASS test_fixture_multiview_tint_and_hair_gates")

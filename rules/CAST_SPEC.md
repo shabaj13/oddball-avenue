@@ -122,5 +122,13 @@ Flat billboard cards swap drawn views based on horizontal angle `rel = wrap180(f
 | `V4` | `157.5°–180°` | Back | **Hidden** (back-of-head hair only) |
 
 - Card pivot stays at the **feet anchor**; billboard still yaws to face the camera.
-- Cache mitigation: export **on-demand** via `shots.json → views_used` and quantize multi-view pose blends to `4` steps (`0, 0.33, 0.66, 1`).
-- Log `views_used`, `face_tint_map`, and `body_language_used` in `render.json`.
+- **§8.5 Export default:** Full multi-view (**all 8 body views + 5 face views**) is the default unless a video declares a subset. Per-shot `views_used` still filters within the video to cut unnecessary states.
+- **§8.9 Card budget & mitigations:** Target **`≤ 1,500` total cards** and **`≤ 25 min` export time** per video (advisory warnings in `qa_cast.py`). Automatic mitigations:
+  - **M1:** Quantize blend `t` to **`4` steps** (`0, 0.33, 0.66, 1`).
+  - **M2:** Filter face cards to `expressions_used` declared in `shots.json` / `render.json`.
+  - **M3:** Back-view LOD (`V3L`, `V3R`, `V4` at **`0.75×`** scale).
+  - **M4:** Per-shot `views_used` union filtering.
+  - **M5:** Symmetric 3/4 card mirroring (`V1L`/`V1R`) when hair/props are symmetric.
+  - **M6:** Cross-video hash cache keyed by `(toonHash, specHash, pose, view, kind, browserVersion, kitVersion, exportScale)`.
+- **§8.10 LOD:** `V3L`, `V3R`, `V4` body cards export at **`0.75×` scale** (`~940 px` tall); front/3/4/side views (`V0–V2`) export at **`1.0×` scale** (`~1253 px` tall).
+- Log `views_exported`, `face_views_exported`, `expressions_used`, `card_count`, `blend_steps`, `back_view_scale`, `face_tint_map`, and `body_language_used` in `render.json`.

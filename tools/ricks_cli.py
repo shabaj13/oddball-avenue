@@ -1,8 +1,9 @@
 """Single CLI entrypoint for the Oddball Avenue Blender Ricks-kit pipeline (v2.4.1).
 
 Commands:
-  python tools/ricks_cli.py export <project> [--pose-sheet]
-  python tools/ricks_cli.py proxy  <project> [--frames 0-89]
+  python tools/ricks_cli.py export       <project> [--pose-sheet]
+  python tools/ricks_cli.py export-cards <project> [--dry-run]
+  python tools/ricks_cli.py proxy        <project> [--frames 0-89]
   python tools/ricks_cli.py render <project> [--frames 0-89] [--samples 8] [--resume]
   python tools/ricks_cli.py mux    <project> --out <mp4> [--frames-dir work/frames] [--audio audio/mix.wav] [--daylight|--night]
   python tools/ricks_cli.py qa     <project> --video <mp4> [--strict]
@@ -52,6 +53,68 @@ def cmd_export(a):
     if a.pose_sheet:
         args.insert(2, "--pose-sheet")
     _run(args, cwd=bdir)
+
+
+ALL_BODY_VIEWS = ["V0", "V1L", "V1R", "V2L", "V2R", "V3L", "V3R", "V4"]
+BACK_VIEWS = {"V3L", "V3R", "V4"}
+BLEND_STEPS = 4
+BACK_VIEW_SCALE = 0.75
+
+
+def cmd_export_cards(a):
+    """Multi-view export planner (CAST_SPEC §8.5/§8.9/§8.10): full 8+5 default, filtered by shots.json."""
+    proj = Path(a.project).resolve()
+    shots_p = proj / "shots.json"
+    render_p = proj / "render.json"
+    shots_doc = json.loads(shots_p.read_text(encoding="utf-8")) if shots_p.is_file() else {"shots": []}
+    render_doc = json.loads(render_p.read_text(encoding="utf-8")) if render_p.is_file() else {}
+
+    views_all = set()
+    exprs_used = set(render_doc.get("expressions_used", []))
+    views_by_char = {}
+    for sh in shots_doc.get("shots") or []:
+        if not isinstance(sh, dict):
+            continue
+        sh_views = sh.get("views_used") or list(ALL_BODY_VIEWS)
+        views_all.update(sh_views)
+        chars = sh.get("characters")
+        if isinstance(chars, list):
+            for ch in chars:
+                if isinstance(ch, dict):
+                    cid = ch.get("id") or ch.get("who") or "actor"
+                    views_by_char.setdefault(cid, set()).update(sh_views)
+                    exprs_used.update(ch.get("expressions_used") or [])
+    if not views_all:
+        views_all = set(ALL_BODY_VIEWS)
+
+    body_views = sorted(views_all)
+    face_views = sorted(v for v in views_all if v not in BACK_VIEWS)
+    plan = {
+        "project": str(proj.name),
+        "views_exported": body_views,
+        "face_views_exported": face_views,
+        "blend_steps": BLEND_STEPS,
+        "back_view_scale": BACK_VIEW_SCALE,
+        "scale_by_view": {v: (BACK_VIEW_SCALE if v in BACK_VIEWS else 1.0) for v in body_views},
+        "expressions_used": sorted(exprs_used) if exprs_used else "ALL_21",
+        "views_by_char": {k: sorted(v) for k, v in sorted(views_by_char.items())},
+        "budget_target_cards": 1500,
+        "budget_target_minutes": 25,
+    }
+    print(json.dumps(plan, indent=2))
+    if not a.dry_run:
+        out_p = proj / "blender" / "data" / "export_plan.json"
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+        if render_p.is_file():
+            render_doc["views_exported"] = body_views
+            render_doc["face_views_exported"] = face_views
+            render_doc["blend_steps"] = BLEND_STEPS
+            render_doc["back_view_scale"] = BACK_VIEW_SCALE
+            if exprs_used:
+                render_doc["expressions_used"] = sorted(exprs_used)
+            render_p.write_text(json.dumps(render_doc, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote export plan -> {out_p}")
 
 
 def cmd_proxy(a):
@@ -187,6 +250,11 @@ def main():
     p.add_argument("project")
     p.add_argument("--pose-sheet", action="store_true")
     p.set_defaults(fn=cmd_export)
+
+    p = sub.add_parser("export-cards")
+    p.add_argument("project")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(fn=cmd_export_cards)
 
     p = sub.add_parser("proxy")
     p.add_argument("project")

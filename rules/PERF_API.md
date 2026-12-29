@@ -72,4 +72,4 @@ Pass `talk` in `[0, 1]` quantized to **`0.25` (`4–5` levels)** on a **`0.05 s`
   - Looks up any of the `26+` full-body poses from `FULL_BODY_POSES` (with `blendFullPose(a, b, t, steps = 4)`).
 - **`setBodyLanguage(name, tSec, t0)`** → `{ pose, expr, weight, headTilt, blinkScale, breathHz, stagger }`
   - Applies one of the `10` named presets (`confident`, `shy`, `angry`, `scared`, `tired`, `smug`, `thinking`, `sneaky`, `proud`, `defeated`) across all channels using `D10` stagger curves (`eyes 2f → brows 4f → head 6f → arm 10f → weight 14f`).
-- **Logging (`render.json`):** `views_used[]`, `face_tint_map{}`, and `body_language_used[]`.
+- **Logging (`render.json`):** `views_exported[]`, `face_views_exported[]`, `expressions_used[]`, `card_count{}`, `blend_steps` (`4`), `back_view_scale` (`0.75`), `face_tint_map{}`, and `body_language_used[]`.

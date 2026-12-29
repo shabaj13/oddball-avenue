@@ -265,6 +265,50 @@ def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_j
         checks.append(_chk("D6", "view_swap_rapid_lt_0_5s", rapid_swaps, "0 (<= 1 swap per 0.5 s)", rapid_swaps == 0))
         checks.append(_chk("D6", "view_swap_missing_crossfade", bad_xfade, "0 (2-frame crossfade)", bad_xfade == 0))
 
+    # 8. CAST_SPEC §8.5/§8.9: views_used_valid, views_exported_complete, card_count_budget & export_time_budget
+    sh_doc = _load(shots_json)
+    if fj is not None:
+        used_views = set()
+        undeclared_views = 0
+        shot_views_by_id = {}
+        if isinstance(sh_doc, dict):
+            for sh in sh_doc.get("shots") or []:
+                if isinstance(sh, dict) and isinstance(sh.get("views_used"), list):
+                    sid = sh.get("id") or sh.get("shot_id")
+                    if sid:
+                        shot_views_by_id[str(sid)] = set(sh["views_used"])
+        frames_seq_v = fj if isinstance(fj, list) else (fj.get("frames") if isinstance(fj, dict) else [])
+        for idx, fr in enumerate(frames_seq_v if isinstance(frames_seq_v, list) else []):
+            if not isinstance(fr, dict):
+                continue
+            sid = str(fr.get("sid") or "")
+            allowed = shot_views_by_id.get(sid)
+            for act in (fr.get("actors") or fr.get("cards") or []):
+                if isinstance(act, dict) and act.get("view"):
+                    v = str(act["view"])
+                    used_views.add(v)
+                    if allowed is not None and v not in allowed:
+                        undeclared_views += 1
+        if used_views:
+            if shot_views_by_id:
+                checks.append(_chk("D6", "views_used_valid", undeclared_views, "0 undeclared views in frames", undeclared_views == 0))
+            if isinstance(rm, dict) and isinstance(rm.get("views_exported"), list):
+                missing_exp = sorted(used_views - set(rm["views_exported"]))
+                checks.append(_chk("D11", "views_exported_complete", len(missing_exp), "0 missing views" + (f" ({missing_exp})" if missing_exp else ""), len(missing_exp) == 0))
+
+    # Advisory budget warnings (do NOT hard-block non-strict runs)
+    total_cards_count = None
+    if isinstance(rm, dict) and isinstance(rm.get("card_count"), dict) and isinstance(rm["card_count"].get("total"), (int, float)):
+        total_cards_count = int(rm["card_count"]["total"])
+    elif isinstance(cm, dict) and isinstance(cm.get("total_unique_cards"), (int, float)):
+        total_cards_count = int(cm["total_unique_cards"])
+    if total_cards_count is not None:
+        checks.append(_chk("D11", "card_count_budget", total_cards_count, "<= 1500 (advisory warning)", total_cards_count <= 1500, strict_only=True))
+
+    if isinstance(cm, dict) and isinstance(cm.get("export_seconds"), (int, float)):
+        exp_min = round(float(cm["export_seconds"]) / 60.0, 2)
+        checks.append(_chk("D11", "export_time_budget_min", exp_min, "<= 25.0 min (advisory warning)", exp_min <= 25.0, strict_only=True))
+
     return {
         "domain": "cast",
         "checks": checks,
