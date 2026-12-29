@@ -10,9 +10,43 @@ render.json, and shots.json:
 """
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
+
+BACK_VIEWS = {"V3L", "V3R", "V4"}
+
+
+def _wrap180(deg: float) -> float:
+    d = ((deg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0
+    return 180.0 if d == -180.0 else d
+
+
+def _expected_bucket(facing_deg: float, cam_pos, actor_pos) -> str:
+    cam_dir = math.degrees(math.atan2(cam_pos[0] - actor_pos[0], cam_pos[2] - actor_pos[2]))
+    rel = _wrap180(facing_deg - cam_dir)
+    a = abs(rel)
+    if a <= 22.5:
+        return "V0"
+    if a <= 67.5:
+        return "V1L" if rel < 0 else "V1R"
+    if a <= 112.5:
+        return "V2L" if rel < 0 else "V2R"
+    if a <= 157.5:
+        return "V3L" if rel < 0 else "V3R"
+    return "V4"
+
+
+def _hex_luma_and_sat(hex_col: str):
+    h = hex_col.strip().lstrip("#")
+    if len(h) != 6:
+        return None, None
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    mx, mn = max(r, g, b), min(r, g, b)
+    sat_pct = 0.0 if mx == 0 else ((mx - mn) / mx) * 100.0
+    return luma, sat_pct
 
 
 def _chk(rule, metric, value, target, ok, strict_only=False):
@@ -98,11 +132,32 @@ def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_j
         has_facebox = 0
         facebox_oob = 0
         has_expr = 0
+        back_face_violations = 0
+        view_bucket_mismatches = 0
+        hair_brow_violations = 0
+
+        frames_seq = fj if isinstance(fj, list) else (fj.get("frames") if isinstance(fj, dict) else [])
+        frame_cam_by_f = {}
+        if isinstance(frames_seq, list):
+            for idx, fr in enumerate(frames_seq):
+                if isinstance(fr, dict) and isinstance(fr.get("cam"), dict) and isinstance(fr["cam"].get("pos"), list):
+                    frame_cam_by_f[int(fr.get("f", idx))] = fr["cam"]["pos"]
 
         for fnum, act in _iter_placements(fj):
             total_cards += 1
             who = act.get("who") or act.get("id") or "actor"
             by_who.setdefault(who, []).append((int(fnum), act))
+            view = act.get("view")
+            if view in BACK_VIEWS and act.get("faceFile"):
+                back_face_violations += 1
+            if view and "facing_deg" in act and int(fnum) in frame_cam_by_f and all(k in act for k in ("x", "y", "z")):
+                exp = _expected_bucket(float(act["facing_deg"]), frame_cam_by_f[int(fnum)], (float(act["x"]), float(act["y"]), float(act["z"])))
+                if view != exp:
+                    view_bucket_mismatches += 1
+            hair_meta = act.get("hairMeta")
+            if isinstance(hair_meta, dict) and isinstance(hair_meta.get("fringeClearanceU"), (int, float)):
+                if float(hair_meta["fringeClearanceU"]) < 6.0:
+                    hair_brow_violations += 1
             if (act.get("anchorX") is not None and act.get("anchorY") is not None) or (
                 act.get("bodyAnchorX") is not None and act.get("bodyAnchorY") is not None
             ):
@@ -134,6 +189,10 @@ def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_j
             checks.append(_chk("D9", "facebox_present_count", has_facebox, "> 0 for --strict", has_facebox > 0, strict_only=True))
             if has_facebox > 0:
                 checks.append(_chk("D9", "facebox_out_of_safe_zone", facebox_oob, "0", facebox_oob == 0, strict_only=True))
+            checks.append(_chk("D11", "back_view_no_face_violations", back_face_violations, "0 (V3/V4 hide face)", back_face_violations == 0))
+            checks.append(_chk("D11", "view_bucket_mismatches", view_bucket_mismatches, "0 (swapped view matches facing)", view_bucket_mismatches == 0))
+            if hair_brow_violations or any(isinstance(a.get("hairMeta"), dict) for _, a in _iter_placements(fj)):
+                checks.append(_chk("D1", "hair_brow_clearance_violations", hair_brow_violations, "0 (>= 6 U above browTop)", hair_brow_violations == 0))
 
         # Blink diagnostics (D6) when blink channel exists
         max_closed_s = 0.0
@@ -160,6 +219,15 @@ def run_cast_qa(frames_json=None, cache_manifest=None, render_meta=None, shots_j
         if saw_blink_key:
             checks.append(_chk("D6", "max_eyes_closed_s", round(max_closed_s, 3), "<= 0.30 s", max_closed_s <= 0.30))
             checks.append(_chk("D6", "blink_events_detected", blink_events, ">= 0 (logged)", True))
+
+    # 4. D2a emotion face tint luma (>= 235/255) & saturation (<= 20%) check from render.json
+    if isinstance(rm, dict) and isinstance(rm.get("face_tint_map"), dict) and rm["face_tint_map"]:
+        bad_tints = []
+        for expr, hex_col in rm["face_tint_map"].items():
+            luma, sat = _hex_luma_and_sat(str(hex_col))
+            if luma is None or luma < 235.0 or sat > 20.0:
+                bad_tints.append(f"{expr}:{hex_col}")
+        checks.append(_chk("D2a", "face_tint_luma_violations", len(bad_tints), "0 (luma>=235, sat<=20%)" + (f" bad={bad_tints}" if bad_tints else ""), len(bad_tints) == 0))
 
     return {
         "domain": "cast",

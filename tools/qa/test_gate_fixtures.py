@@ -172,6 +172,32 @@ def test_fixture_mono_ep7_v2_fails_format():
     print("PASS test_fixture_mono_ep7_v2_fails_format")
 
 
+def test_fixture_multiview_tint_and_hair_gates():
+    with tempfile.TemporaryDirectory() as td:
+        fj = Path(td) / "frames.json"
+        fj.write_text(json.dumps([
+            {
+                "f": 0,
+                "cam": {"pos": [0, 1.5, 5]},
+                "actors": [
+                    {
+                        "who": "sam", "x": 0, "y": 0, "z": 0,
+                        "facing_deg": 0.0, "view": "V4", "faceFile": "f_bad.png",
+                        "hairMeta": {"fringeClearanceU": 2.0},
+                        "anchorX": 0.5, "anchorY": 1.0, "expr": "angry",
+                    }
+                ],
+            }
+        ]), encoding="utf-8")
+        rm = Path(td) / "render.json"
+        rm.write_text(json.dumps({"face_tint_map": {"angry": "#ff0000"}}), encoding="utf-8")
+        res = qa_cast.run_cast_qa(frames_json=str(fj), render_meta=str(rm), fps=30)
+        m = _failing_metrics(res)
+        for expect in ("back_view_no_face_violations", "view_bucket_mismatches", "hair_brow_clearance_violations", "face_tint_luma_violations"):
+            _assert(expect in m, f"expected {expect} to fail, got {m}")
+    print("PASS test_fixture_multiview_tint_and_hair_gates")
+
+
 if __name__ == "__main__":
     test_fixture_107_word_script_fails_b1_b2()
     test_fixture_slow_timing_and_late_hook_fail_b1_b2()
@@ -180,4 +206,5 @@ if __name__ == "__main__":
     test_fixture_bad_camera_log_fails_all_rules()
     test_fixture_manifest_face_size_and_luma_override()
     test_fixture_mono_ep7_v2_fails_format()
-    print("ALL 7 GATE FIXTURE TESTS PASSED!")
+    test_fixture_multiview_tint_and_hair_gates()
+    print("ALL 8 GATE FIXTURE TESTS PASSED!")

@@ -72,3 +72,55 @@ Required story beats (`5` added in `v2.3.0`):
 ## 6. Pose-Sheet Regression
 
 Every change to `toon.js` or `CAST_SPEC.md` requires regenerating and reviewing the hashed regression contact sheet (`12 arm poses × 21 expressions`, adult + kid) via `node export.mjs --pose-sheet`.
+
+---
+
+## 7. Additive Spec v2.5 — Wardrobe, Hair, Emotion Marks, Full-Body Poses & Body Language
+
+Implemented in [`tools/ricks_kit_template/web/character_ext.js`](../tools/ricks_kit_template/web/character_ext.js) and gated in [`tools/qa/qa_cast.py`](../tools/qa/qa_cast.py).
+
+### 7.1 Limb Wardrobe Default (`D1a`)
+- Full-coverage default unless a story explicitly calls for bare arms/legs: **`sleeve_full` + `pants_full` + `shoes`** (optional: `sleeve_short`, `pants_short`, `boots`).
+- Clothing fills draw **inside** the `11.5 U` brush limb outline — never double-stroked.
+- Colors derive from the character's palette signature (no duplicate primary outfits in the same scene).
+
+### 7.2 Hair Library
+- **Short:** `short_crop`, `buzz`, `side_part`, `messy_short`
+- **Medium:** `bob`, `shoulder`, `wavy_medium`
+- **Long:** `long_straight`, `long_wavy`, `ponytail`, `braid`
+- **Up:** `bun`, `top_knot`, `pixie`
+- **Textured:** `curly`, `afro`, `spiky`, `mohawk`
+- **Facial (drawn on face card, never body card):** `mustache`, `beard_short`, `beard_full`, `stubble`
+- **Constraints:** hair fringe bottom `<= browTop - 6 U`; hair never overlaps face fill below the brow line; back-of-head hair card **required** for `V3L`/`V3R`/`V4`; hats stay on crown (`brim bottom <= eyeTop - 12 U`).
+
+### 7.3 Emotion Marks & Optional Capped Tint (`D2a` — Conflict 2 Resolved: Option A)
+- **Default:** Face stays **pure white** (`>= 235/255`); emotion renders via colored **in-card marks**: `angry` (red temple anger vein), `scared` (blue 2-frame sweat drop), `sick` (green cheek patches), `embarrassed` (pink blush strokes), `tired` (under-eye grey strokes), `laugh` (pink blush + happy chevrons), `shock` (white eye rings + dot pupils, no tint).
+- **Optional tint (strictly capped):** Allowed only for `angry` (`#FFE5E5`), `scared` (`#E8EEF5`), `sick` (`#E8F0E0`), `embarrassed` (`#FDE8EC`), `tired` (`#EDEDED`) — **saturation `<= 20%`**, **`p05` luminance `>= 235/255`**, logged in `render.json → face_tint_map`.
+
+### 7.4 Full-Body Pose Library (`26` Poses)
+- **Stationary:** `stand`, `sit`, `crouch`, `kneel`, `lean_wall`, `lean_forward`, `slouch`
+- **Locomotion:** `walk`, `run`, `tiptoe`, `sneak`, `jump`
+- **Gesture:** `point`, `wave`, `beckon`, `shrug`, `thumbs_up`, `chin_think`, `hand_hip`, `arms_cross`, `facepalm`, `stretch`
+- **Interaction:** `hold`, `hold_up`, `hold_over_shoulder`, `push`, `pull`, `open_door`
+- Each pose maps `{ legs, armL, armR, leanDeg, headTiltDeg, weight }`. Cross-category blends step through `stand` at `t = 0.5`; blend `t` quantizes to **`4` steps** (`0, 0.33, 0.66, 1`) when multi-view caching is active (`8` steps single-view).
+
+### 7.5 Body Language Presets (`10` Composites)
+`confident`, `shy`, `angry`, `scared`, `tired`, `smug`, `thinking`, `sneaky`, `proud`, `defeated` — applied via `setBodyLanguage(tSec, t0, name)` with `D10` channel staggering (`eyes 2f → brows 4f → head 6f → arm 10f → weight 14f`).
+
+---
+
+## 8. Multi-View Card System (Conflict 1 Resolved: Option A)
+
+Flat billboard cards swap drawn views based on horizontal angle `rel = wrap180(facingDeg - camDirDeg)`:
+
+| Bucket | Angle (`|rel|`) | View | Face Card |
+|---|---|---|---|
+| `V0` | `0°–22.5°` | Front | Visible |
+| `V1L` / `V1R` | `22.5°–67.5°` | 3/4 front | Visible |
+| `V2L` / `V2R` | `67.5°–112.5°` | Side profile | Visible |
+| `V3L` / `V3R` | `112.5°–157.5°` | 3/4 back | **Hidden** (back-of-head hair only) |
+| `V4` | `157.5°–180°` | Back | **Hidden** (back-of-head hair only) |
+
+- Card pivot stays at the **feet anchor**; billboard still yaws to face the camera.
+- Cache mitigation: export **on-demand** via `shots.json → views_used` and quantize multi-view pose blends to `4` steps (`0, 0.33, 0.66, 1`).
+- Log `views_used`, `face_tint_map`, and `body_language_used` in `render.json`.

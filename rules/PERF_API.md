@@ -61,3 +61,15 @@ Pass `talk` in `[0, 1]` quantized to **`0.25` (`4–5` levels)** on a **`0.05 s`
 - Hero actions land within **`±1 frame`** of the content word (`E2`).
 - Reactors land **`+2` to `+8` frames** after the hero action word (`+0.067..0.267 s`).
 - Lock a per-shot stage axis: clamp orbiting camera yaw to **`±60°`** around the stage axis so screen-left/right actors never swap unpredictably.
+
+---
+
+## 6. v2.5 Composite & Multi-View API (`motion.js` / `character_ext.js`)
+
+- **`setView(facingDeg, camPos, charPos)`** → `{ bucket: 'V0'|'V1L'|'V1R'|'V2L'|'V2R'|'V3L'|'V3R'|'V4', showFace: boolean, relDeg: number }`
+  - Computes horizontal `wrap180(facingDeg - camDirDeg)`. Sets `showFace = false` for `V3L`, `V3R`, and `V4`.
+- **`setPose(name, phase = 0)`** → `{ legs, armL, armR, leanDeg, headTiltDeg, weight }`
+  - Looks up any of the `26+` full-body poses from `FULL_BODY_POSES` (with `blendFullPose(a, b, t, steps = 4)`).
+- **`setBodyLanguage(name, tSec, t0)`** → `{ pose, expr, weight, headTilt, blinkScale, breathHz, stagger }`
+  - Applies one of the `10` named presets (`confident`, `shy`, `angry`, `scared`, `tired`, `smug`, `thinking`, `sneaky`, `proud`, `defeated`) across all channels using `D10` stagger curves (`eyes 2f → brows 4f → head 6f → arm 10f → weight 14f`).
+- **Logging (`render.json`):** `views_used[]`, `face_tint_map{}`, and `body_language_used[]`.

@@ -9,7 +9,22 @@ for o_ in FXG.children_recursive: o_.hide_render = True
 NOCEIL = [o for o in S.objects if o.name.startswith('NOCEIL')]
 CS = 1.05
 FACE_Z_OFFSET = 0.012  # 12 mm along camera-facing card normal (zero z-fighting!)
+BACK_VIEWS = {'V3L', 'V3R', 'V4'}
 IMG_CACHE = {}
+
+def _wrap180(deg):
+    d = ((deg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0
+    return 180.0 if d == -180.0 else d
+
+def _pick_view_bucket(facing_deg, cam_pos, actor_pos):
+    cam_dir = math.degrees(math.atan2(cam_pos[0] - actor_pos[0], cam_pos[2] - actor_pos[2]))
+    rel = _wrap180(facing_deg - cam_dir)
+    a = abs(rel)
+    if a <= 22.5: return 'V0'
+    if a <= 67.5: return 'V1L' if rel < 0 else 'V1R'
+    if a <= 112.5: return 'V2L' if rel < 0 else 'V2R'
+    if a <= 157.5: return 'V3L' if rel < 0 else 'V3R'
+    return 'V4'
 
 def _load_img(fname, used):
     path = os.path.join(DATA, 'cards', fname)
@@ -64,12 +79,20 @@ def apply(f, st):
         slot['b_real'].scale = (bw, bh, 1.0)
         slot['b_mir'].location = (bx, -by - 2.0 * ay, 0.0)
         slot['b_mir'].scale = (bw, -bh, 1.0)
-        bi = _load_img(a['bodyFile'], used)
+        # Multi-view card swap (CAST_SPEC §8, Option A): backward-compatible with single-view frames.json
+        view_bucket = a.get('view')
+        if view_bucket is None and 'facing_deg' in a:
+            view_bucket = _pick_view_bucket(float(a['facing_deg']), C['pos'], (ax, ay, az))
+        views_map = a.get('viewFiles') or {}
+        body_file = views_map.get(view_bucket, a['bodyFile']) if view_bucket else a['bodyFile']
+        bi = _load_img(body_file, used)
         slot['b_real'].active_material.node_tree.nodes['IMG'].image = bi
         slot['b_mir'].active_material.node_tree.nodes['IMG'].image = bi
 
         # Face overlay card placement (12 mm in front of body card -> zero z-fighting!)
-        if a.get('faceFile'):
+        # Always hide face card on back views V3L / V3R / V4.
+        show_face = bool(a.get('faceFile')) and (view_bucket not in BACK_VIEWS)
+        if show_face:
             slot['f_real'].hide_render = False
             slot['f_mir'].hide_render = False
             fw = a['faceW'] * sc

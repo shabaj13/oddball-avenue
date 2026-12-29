@@ -180,3 +180,5 @@ export const pointAt = (actorPos, targetPos, { charH = 1.75 } = {}) => {
   if (dy > 0.35) return { a: 'point', b: 'up', t: qStep(clamp((dy - 0.35) / 0.5, 0, 1)) };
   return 'point';
 };
+
+export { setView, setPose, setBodyLanguage, blendFullPose, isFaceVisibleForView, VIEW_BUCKETS, BODY_LANGUAGE_PRESETS, FULL_BODY_POSES, EMOTION_VARIANTS, HAIR_LIBRARY, WARDROBE_MODULES } from './character_ext.js';
