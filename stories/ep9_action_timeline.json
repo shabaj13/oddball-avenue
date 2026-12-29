@@ -1,0 +1,772 @@
+{
+  "version": "2.0",
+  "episode_id": "ep9_pudding_guy_v1",
+  "fps": 30,
+  "timing_source": "estimated_3_7_wps_pending_vo",
+  "duration_s": 49.14,
+  "beats": [
+    {
+      "line": 1,
+      "text": "He buys 12,150 pudding cups for 1,253,000 free airline miles.",
+      "action_word": "buys",
+      "action_t": 0.27,
+      "characters": 3,
+      "hero": {
+        "action": "reach_grab",
+        "arm": "R",
+        "target": "pudding_stack",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "determined",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.4,
+          0.0
+        ],
+        "change_at_word": "buys"
+      },
+      "reactors": [
+        {
+          "id": "cashier",
+          "action": "blink_stare",
+          "delay_frames": 5,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.7
+    },
+    {
+      "line": 2,
+      "text": "You see, David Phillips spots a tiny coupon taped right on the grocery shelf.",
+      "action_word": "spots",
+      "action_t": 3.781,
+      "characters": 2,
+      "hero": {
+        "action": "turn_point",
+        "arm": "R",
+        "target": "coupon",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "awe",
+        "brows": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "look": [
+          0.5,
+          0.1
+        ],
+        "change_at_word": "spots"
+      },
+      "reactors": [
+        {
+          "id": "shopper1",
+          "action": "walk_past",
+          "delay_frames": 6,
+          "expr": "neutral"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.78
+    },
+    {
+      "line": 3,
+      "text": "Every 10 soup or pudding barcodes earn 1,000 frequent flyer miles.",
+      "action_word": "earn",
+      "action_t": 8.102,
+      "characters": 1,
+      "hero": {
+        "action": "demonstrate",
+        "arm": "L",
+        "target": "barcode",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.2,
+          0.1
+        ],
+        "change_at_word": "earn"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 4,
+      "text": "The cashier stares and laughs, \"Buddy, who eats that much pudding?\"",
+      "action_word": "laughs",
+      "action_t": 10.531,
+      "characters": 3,
+      "hero": {
+        "action": "flinch",
+        "arm": "L",
+        "target": "cashier",
+        "duration_frames": 10,
+        "weight": -0.2,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "deadpan",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.3,
+          0.0
+        ],
+        "change_at_word": "laughs"
+      },
+      "reactors": [
+        {
+          "id": "cashier",
+          "action": "laugh_point",
+          "delay_frames": 4,
+          "expr": "laugh"
+        },
+        {
+          "id": "bagger",
+          "action": "chuckle_lean",
+          "delay_frames": 7,
+          "expr": "grin"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 5,
+      "text": "A shopper whispers, \"That guy definitely lost a bet.\"",
+      "action_word": "whispers",
+      "action_t": 12.961,
+      "characters": 3,
+      "hero": {
+        "action": "look_over_shoulder",
+        "arm": "R",
+        "target": "shopper1",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smirk",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.5,
+          0.0
+        ],
+        "change_at_word": "whispers"
+      },
+      "reactors": [
+        {
+          "id": "shopper1",
+          "action": "whisper_lean",
+          "delay_frames": 5,
+          "expr": "sly"
+        },
+        {
+          "id": "shopper2",
+          "action": "nod_eyebrow",
+          "delay_frames": 8,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.43
+    },
+    {
+      "line": 6,
+      "text": "By week 2, he clears 10 local stores and stacks crates to his ceiling.",
+      "action_word": "clears",
+      "action_t": 15.931,
+      "characters": 3,
+      "hero": {
+        "action": "push_open",
+        "arm": "R",
+        "target": "shopping_cart",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "determined",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.4,
+          -0.1
+        ],
+        "change_at_word": "clears"
+      },
+      "reactors": [
+        {
+          "id": "clerk1",
+          "action": "jaw_drop",
+          "delay_frames": 4,
+          "expr": "shock"
+        },
+        {
+          "id": "clerk2",
+          "action": "scratch_head",
+          "delay_frames": 7,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.78
+    },
+    {
+      "line": 7,
+      "text": "Neighbors watch him haul 300 shopping bags straight into his garage.",
+      "action_word": "haul",
+      "action_t": 19.441,
+      "characters": 3,
+      "hero": {
+        "action": "pull_frame",
+        "arm": "R",
+        "target": "bags",
+        "duration_frames": 16,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "tired",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.2,
+          -0.2
+        ],
+        "change_at_word": "haul"
+      },
+      "reactors": [
+        {
+          "id": "neighbor1",
+          "action": "peek_fence",
+          "delay_frames": 5,
+          "expr": "shock"
+        },
+        {
+          "id": "neighbor2",
+          "action": "point_bags",
+          "delay_frames": 8,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 8,
+      "text": "His hallway holds more plastic pudding cups than actual furniture.",
+      "action_word": "holds",
+      "action_t": 22.141,
+      "characters": 1,
+      "hero": {
+        "action": "point_wide",
+        "arm": "L",
+        "target": "hallway_cups",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "deadpan",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          0.1
+        ],
+        "change_at_word": "holds"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.7
+    },
+    {
+      "line": 9,
+      "text": "Wait, how can he afford all that pudding?",
+      "action_word": "afford",
+      "action_t": 25.381,
+      "characters": 2,
+      "hero": {
+        "action": "freeze_scan",
+        "arm": "R",
+        "target": "camera",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "confused",
+        "brows": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "look": [
+          -0.6,
+          0.0
+        ],
+        "change_at_word": "afford"
+      },
+      "reactors": [
+        {
+          "id": "neighbor1",
+          "action": "shrug_head",
+          "delay_frames": 6,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.16
+    },
+    {
+      "line": 10,
+      "text": "David calls a local charity and hands over every single cup.",
+      "action_word": "hands",
+      "action_t": 28.082,
+      "characters": 3,
+      "hero": {
+        "action": "push_open",
+        "arm": "R",
+        "target": "charity_truck",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.4,
+          0.0
+        ],
+        "change_at_word": "hands"
+      },
+      "reactors": [
+        {
+          "id": "vol1",
+          "action": "catch_crate",
+          "delay_frames": 4,
+          "expr": "beam"
+        },
+        {
+          "id": "vol2",
+          "action": "cheer_wave",
+          "delay_frames": 7,
+          "expr": "grin"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 11,
+      "text": "Volunteers peel all 12,150 barcodes straight into cardboard boxes for him.",
+      "action_word": "peel",
+      "action_t": 29.7,
+      "characters": 3,
+      "hero": {
+        "action": "demonstrate",
+        "arm": "L",
+        "target": "barcode_box",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smugsmile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.3,
+          -0.1
+        ],
+        "change_at_word": "peel"
+      },
+      "reactors": [
+        {
+          "id": "vol1",
+          "action": "peel_toss",
+          "delay_frames": 3,
+          "expr": "smile"
+        },
+        {
+          "id": "vol2",
+          "action": "stack_box",
+          "delay_frames": 6,
+          "expr": "focused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 12,
+      "text": "The charity signs a receipt worth a giant tax deduction on his bill.",
+      "action_word": "signs",
+      "action_t": 32.941,
+      "characters": 2,
+      "hero": {
+        "action": "reach_grab",
+        "arm": "R",
+        "target": "receipt",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "beam",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.2,
+          0.0
+        ],
+        "change_at_word": "signs"
+      },
+      "reactors": [
+        {
+          "id": "director",
+          "action": "stamp_sign",
+          "delay_frames": 5,
+          "expr": "smile"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 13,
+      "text": "He pockets 1,253,000 miles for practically pocket change.",
+      "action_word": "pockets",
+      "action_t": 36.18,
+      "characters": 1,
+      "hero": {
+        "action": "hide_tuck",
+        "arm": "L",
+        "target": "miles_card",
+        "duration_frames": 14,
+        "weight": -0.2,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "sly",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.3,
+          -0.2
+        ],
+        "change_at_word": "pockets"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.16
+    },
+    {
+      "line": 14,
+      "text": "You see, grab 1 coupon, check the math twice, and inspect every line of fine print.",
+      "action_word": "grab",
+      "action_t": 38.611,
+      "characters": 2,
+      "hero": {
+        "action": "demonstrate",
+        "arm": "R",
+        "target": "coupon",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smugsmile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.1,
+          0.1
+        ],
+        "change_at_word": "grab"
+      },
+      "reactors": [
+        {
+          "id": "exec1",
+          "action": "squint_lean",
+          "delay_frames": 6,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 4.32
+    },
+    {
+      "line": 15,
+      "text": "A giant airline misses one tiny loophole that an engineer spots before lunch.",
+      "action_word": "misses",
+      "action_t": 43.201,
+      "characters": 3,
+      "hero": {
+        "action": "shrug",
+        "arm": "L",
+        "target": "camera",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smirk",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          0.0
+        ],
+        "change_at_word": "misses"
+      },
+      "reactors": [
+        {
+          "id": "exec1",
+          "action": "facepalm",
+          "delay_frames": 4,
+          "expr": "wince"
+        },
+        {
+          "id": "exec2",
+          "action": "drop_pen",
+          "delay_frames": 7,
+          "expr": "shock"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 16,
+      "text": "Today, David still flies around the world off 25 cent pudding cups.",
+      "action_word": "flies",
+      "action_t": 46.711,
+      "characters": 3,
+      "hero": {
+        "action": "wave",
+        "arm": "R",
+        "target": "airplane_cup",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "proud",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.2,
+          0.2
+        ],
+        "change_at_word": "flies"
+      },
+      "reactors": [
+        {
+          "id": "tourist1",
+          "action": "look_up_awe",
+          "delay_frames": 4,
+          "expr": "awe"
+        },
+        {
+          "id": "tourist2",
+          "action": "point_plane",
+          "delay_frames": 7,
+          "expr": "grin"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.24
+    }
+  ]
+}
