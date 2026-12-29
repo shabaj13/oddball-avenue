@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "note": "Story bank scored against RULES v2.4.1 A1-A5. Run YouTube copycat search (A7) before locking any story.",
+  "stories": [
+    {
+      "id": "SB-01",
+      "title_candidate": "The Man Who Sold the Eiffel Tower Twice",
+      "hero": "Victor Lustig",
+      "lane": "con",
+      "trick": "Posed as a French ministry official selling the tower for scrap metal, collected bribes twice.",
+      "twist": "First buyer was too embarrassed to report the scam, letting Lustig try it a second time.",
+      "recurring_object": "forged ministry envelope",
+      "source_url": "https://en.wikipedia.org/wiki/Victor_Lustig",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-02",
+      "title_candidate": "The Man Who Stole the Mona Lisa With a $10 Apron",
+      "hero": "Vincenzo Peruggia",
+      "lane": "heist",
+      "trick": "Hid overnight inside the Louvre and walked out wearing a white worker smock.",
+      "twist": "Staff assumed photographers borrowed it for 28 hours while he kept it in a trunk for 2 years.",
+      "recurring_object": "4 empty wall pegs",
+      "source_url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+      "copycat_search_date": "2026-12-29",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-03",
+      "title_candidate": "The Pudding Guy Who Got 1,253,000 Airline Miles",
+      "hero": "David Phillips",
+      "lane": "loophole",
+      "trick": "Bought 12,150 cups of 25-cent pudding to harvest Healthy Choice frequent-flyer barcodes.",
+      "twist": "Donated the pudding to charity so his tax deduction covered most of the bill.",
+      "recurring_object": "pudding barcode",
+      "source_url": "https://en.wikipedia.org/wiki/David_Phillips_(entrepreneur)",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-04",
+      "title_candidate": "Why Australia Lost a War Against 20,000 Emus",
+      "hero": "Major G.P.W. Meredith",
+      "lane": "historical_fiasco",
+      "trick": "Deployed 2 Lewis machine guns on trucks to stop crop-raiding emus in 1932.",
+      "twist": "The birds split into small fast squads and outran the bumpy truck across the outback.",
+      "recurring_object": "jammed Lewis gun",
+      "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+      "copycat_search_date": "pending",
+      "score": {"A1": 4, "A2": 5, "A3": 4, "A5": 5}
+    },
+    {
+      "id": "SB-05",
+      "title_candidate": "The Retired Couple Who Hacked the Lottery Legally",
+      "hero": "Jerry Selbee",
+      "lane": "lottery",
+      "trick": "Spotted a rolldown arithmetic rule in Winfall where expected ticket payout exceeded $1.",
+      "twist": "A university math club spotted the exact same bug and competed against his family syndicate.",
+      "recurring_object": "lottery slip stack",
+      "source_url": "https://en.wikipedia.org/wiki/Jerry_and_Marge_Selbee",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-06",
+      "title_candidate": "The Guy Who Bought a Bank Debt With a Credit Card",
+      "hero": "Dmitry Agarkov",
+      "lane": "loophole",
+      "trick": "Scanned his bank contract, rewrote the fine print to 0% interest and huge cancellation fees, and mailed it back.",
+      "twist": "The bank signed his edited contract without reading it, then had to settle when they tried to close it.",
+      "recurring_object": "edited fine-print contract",
+      "source_url": "https://www.bbc.com/news/world-europe-23614875",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-07",
+      "title_candidate": "The Man Who Found a Free First-Class Flight Glitch",
+      "hero": "Sven Hagstroemer",
+      "lane": "loophole",
+      "trick": "Used a fully refundable ticket loop to eat free lounge meals for a year (replace/verify specific record before scripting).",
+      "twist": "Pending primary-source verification — do not script until verified.",
+      "recurring_object": "refundable boarding pass",
+      "source_url": "pending",
+      "copycat_search_date": "pending",
+      "score": {"A1": 3, "A2": 4, "A3": 4, "A5": 2}
+    },
+    {
+      "id": "SB-08",
+      "title_candidate": "The Fake Captain Who Walked Away With a Town Treasury",
+      "hero": "Wilhelm Voigt",
+      "lane": "con",
+      "trick": "Bought a secondhand Prussian captain uniform and marched real soldiers into Kopenick town hall.",
+      "twist": "The soldiers obeyed his arrest of the mayor because nobody dared question the coat.",
+      "recurring_object": "secondhand captain coat",
+      "source_url": "https://en.wikipedia.org/wiki/Wilhelm_Voigt",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 5, "A5": 5}
+    },
+    {
+      "id": "SB-09",
+      "title_candidate": "The Inventor Who Tricked Gamblers With a Fake Chess Robot",
+      "hero": "Wolfgang von Kempelen",
+      "lane": "old_tech",
+      "trick": "Built the Mechanical Turk cabinet with gears hiding a real human chess master inside.",
+      "twist": "The illusion fooled kings and inventors for 84 years before catching fire.",
+      "recurring_object": "clockwork cabinet door",
+      "source_url": "https://en.wikipedia.org/wiki/Mechanical_Turk",
+      "copycat_search_date": "pending",
+      "score": {"A1": 5, "A2": 5, "A3": 4, "A5": 5}
+    },
+    {
+      "id": "SB-10",
+      "title_candidate": "The Man Who Paid His Traffic Ticket With 137 Origami Pigs",
+      "hero": "Brett Sanders",
+      "lane": "loophole",
+      "trick": "Paid a contested fine in exact change using folded bills and buckets of pennies (verify exact record).",
+      "twist": "Pending primary-source verification — swap if copycat-saturated.",
+      "recurring_object": "penny bucket",
+      "source_url": "pending",
+      "copycat_search_date": "pending",
+      "score": {"A1": 3, "A2": 4, "A3": 4, "A5": 2}
+    }
+  ]
+}

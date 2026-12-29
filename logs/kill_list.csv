@@ -1,0 +1,9 @@
+date,episode_id,rule_id,what_broke,regression_test_added
+2026-12-29,ep7_mona_lisa_ricks_kit_v2,C7,"Mono audio (channels=1) and missing BT.709 transfer/primaries metadata",test_gate_fixtures.py::test_fixture_mono_ep7_v2_fails_format
+2026-12-29,ep7_mona_lisa_ricks_kit_v3,B1,"107-word script spoken at 2.69 w/s (half length, too slow)",test_gate_fixtures.py::test_fixture_107_word_script_fails_b1_b2
+2026-12-29,ep7_mona_lisa_ricks_kit_v3,B2,"17-word hook ending at 5.32 s (> 3.2 s)",test_gate_fixtures.py::test_fixture_slow_timing_and_late_hook_fail_b1_b2
+2026-12-29,ep7_mona_lisa_ricks_kit_v3,F2,"Composition change every 10.23 s (too static)",test_gate_fixtures.py::test_fixture_10s_static_video_fails_motion_json
+2026-12-29,ep7_mona_lisa_ricks_kit_v3,C10,"Only 11 SFX hits (2.7 / 10 s vs 6-10 / 10 s)",qa_gate.py::check_manifests
+2026-12-29,ep7_mona_lisa_ricks_kit_v3,D4,"Only 17.0% runtime with 3+ characters (< 25%)",qa_gate.py::check_manifests
+2026-12-29,test_3s_hurdle_race_v1,D9,"Tall pink FINISH slab occluded runner faces",rules/ref/bad/D9_tall_slab_occluding_faces.jpg
+2026-12-29,test_3s_busy_day_v1,G4,"Duplicate bakery sign & flat brick UVs",rules/ref/bad/G4_duplicate_sign_and_flat_brick.jpg

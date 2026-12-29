@@ -1,0 +1,2 @@
+episode_id,phase,hours,plan_cost_est,notes
+ep7_mona_lisa_ricks_kit_v3,qa_and_remux,0.5,low,"Mono->stereo, BT.709 tags, white-face p98 lift"

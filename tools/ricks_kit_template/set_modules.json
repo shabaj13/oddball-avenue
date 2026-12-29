@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "note": "Reusable 3D set-module registry for palette-swapped episodes (Tier 2d). Log reused modules + palette_signature in render.json.",
+  "modules": [
+    {"id": "shopfront_awning_v1", "category": "architecture", "source_project": "test_3s_busy_day", "palette_slots": ["wall_primary", "awning_stripe", "trim_dark"]},
+    {"id": "brick_row_v1", "category": "architecture", "source_project": "test_5s_neon_street", "palette_slots": ["brick_base", "mortar", "corner_ao"]},
+    {"id": "street_lamp_practical_v1", "category": "lighting", "source_project": "test_5s_neon_street", "palette_slots": ["pole_metal", "glow_tint"]},
+    {"id": "signboard_3d_frame_v1", "category": "signage", "source_project": "test_3s_hurdle_race", "palette_slots": ["frame_trim", "board_bg", "ink_text"]},
+    {"id": "ground_wet_asphalt_v1", "category": "ground", "source_project": "test_5s_neon_street", "palette_slots": ["asphalt_base", "puddle_tint"]},
+    {"id": "stadium_track_lanes_v1", "category": "ground", "source_project": "test_3s_hurdle_race", "palette_slots": ["track_clay", "lane_line"]}
+  ]
+}

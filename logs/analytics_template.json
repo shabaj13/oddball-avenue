@@ -1,0 +1,28 @@
+{
+  "episode_id": "ep_id_here",
+  "upload_date": "YYYY-MM-DD",
+  "title_used": "",
+  "ab_variable": "none | title_pattern | hook_style | cast | lighting",
+  "ab_baseline_episode": "",
+  "metrics_24h": {
+    "views": 0,
+    "avg_pct_viewed": 0.0,
+    "stay_vs_swipe_pct": 0.0,
+    "retention_3s_pct": 0.0,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "subs_gained": 0
+  },
+  "metrics_72h": {
+    "views": 0,
+    "avg_pct_viewed": 0.0,
+    "stay_vs_swipe_pct": 0.0,
+    "retention_3s_pct": 0.0,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "subs_gained": 0
+  },
+  "takeaway": ""
+}

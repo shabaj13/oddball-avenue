@@ -1,0 +1,29 @@
+# Oddball Avenue — Beat-by-Beat Script Template (RULES v2.4.1, B1-B12)
+# Target total: 150-180 words (lands ~40-49 s at 3.7 w/s). One sentence per line, <= 18 words/line.
+# Strip comment lines (#) before passing to TTS / qa_script.py.
+
+# [HOOK: 10-14 words | running total ~12 | spoken by 0:03.2 | action + absurd detail]
+
+
+# [CONTEXT "You see," : 18-24 words | running total ~36 | hero named within first 15 s]
+
+
+# [MOCK #1: <= 8 words | running total ~43 | distinct voice/pitch]
+
+
+# [MOCK #2: <= 8 words | running total ~50 | distinct voice/pitch]
+
+
+# [TIME MARKER + ESCALATION: 24-30 words | running total ~78 | specific non-round numbers]
+
+
+# ["WAIT...?" BEAT: 5-7 words | running total ~84]
+
+
+# [TWIST: 20-28 words | running total ~108 | lands at 60%-75% of runtime | 1 shouted line]
+
+
+# ["YOU SEE," + EVERYDAY ANALOGY: 24-30 words | running total ~135 | physical visual demo]
+
+
+# [PHYSICAL CALLBACK IMAGE: 10-14 words | running total ~148 | cuts 0.3 s after last word]
