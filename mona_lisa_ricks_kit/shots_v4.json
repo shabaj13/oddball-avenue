@@ -1,0 +1,525 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v4",
+  "fps": 30,
+  "total_frames": 1727,
+  "unique_signs": [
+    "SALON CARRE / LOUVRE 1911",
+    "MUSEUM SECURITY 100% SAFE",
+    "EXIT",
+    "NO FLASH",
+    "BRB PHOTOS?"
+  ],
+  "shots": [
+    {
+      "id": "s01_hook_pegs",
+      "start": 0.0,
+      "end": 3.16,
+      "duration": 3.16,
+      "scale": "CU",
+      "characters": 1,
+      "hero_face_pct": 24,
+      "min_face_pct": 18,
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 0.0,
+          "move": "pushThrough"
+        },
+        {
+          "t": 1.95,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "steals",
+          "t": 0.08,
+          "event": "Vincenzo lifts painting off 4 iron pegs"
+        },
+        {
+          "word": "smock",
+          "t": 2.48,
+          "event": "Snaps white smock edge toward lens"
+        }
+      ],
+      "signs": [
+        "SALON CARRE / LOUVRE 1911"
+      ],
+      "palette_hues": [
+        "crimson_wall",
+        "gold_frame",
+        "teal_uniform",
+        "amber_lamp"
+      ],
+      "camera_path": "pushThrough -> tiltUp"
+    },
+    {
+      "id": "s02_closet_context",
+      "start": 3.16,
+      "end": 7.72,
+      "duration": 4.56,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 3.16,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 5.11,
+          "move": "orbit"
+        },
+        {
+          "t": 7.06,
+          "move": "foregroundWipe"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "Vincenzo",
+          "t": 3.64,
+          "event": "Slips inside dark wood closet"
+        },
+        {
+          "word": "overnight",
+          "t": 6.24,
+          "event": "2 guards walk past gallery door"
+        }
+      ],
+      "signs": [
+        "SALON CARRE / LOUVRE 1911"
+      ],
+      "palette_hues": [
+        "crimson_wall",
+        "cobalt_night",
+        "amber_lamp",
+        "wood_brown"
+      ],
+      "camera_path": "pullBackReveal -> orbit -> foregroundWipe"
+    },
+    {
+      "id": "s03_morning_stroll",
+      "start": 7.72,
+      "end": 11.32,
+      "duration": 3.6,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 14,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 7.72,
+          "move": "followObject"
+        },
+        {
+          "t": 9.67,
+          "move": "irisReveal"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "strolls",
+          "t": 8.36,
+          "event": "Enters carrying broom past 2 visitors"
+        },
+        {
+          "word": "smock",
+          "t": 10.56,
+          "event": "Visitors glance back unbothered"
+        }
+      ],
+      "signs": [
+        "NO FLASH"
+      ],
+      "palette_hues": [
+        "crimson_wall",
+        "gold_frame",
+        "teal_uniform",
+        "sky_window"
+      ],
+      "camera_path": "followObject -> irisReveal"
+    },
+    {
+      "id": "s04_guards_mock",
+      "start": 11.32,
+      "end": 16.46,
+      "duration": 5.14,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 20,
+      "min_face_pct": 9,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 11.32,
+          "move": "orbit"
+        },
+        {
+          "t": 13.27,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 15.22,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "laugh",
+          "t": 11.54,
+          "event": "Guards chuckling under security banner"
+        },
+        {
+          "word": "thief",
+          "t": 15.88,
+          "event": "Vincenzo sneaks behind with portrait"
+        }
+      ],
+      "signs": [
+        "MUSEUM SECURITY 100% SAFE"
+      ],
+      "palette_hues": [
+        "purple_suit",
+        "gold_tie",
+        "crimson_wall",
+        "amber_lamp"
+      ],
+      "camera_path": "orbit -> foregroundWipe -> tiltUp"
+    },
+    {
+      "id": "s05_frame_strip",
+      "start": 16.46,
+      "end": 20.36,
+      "duration": 3.9,
+      "scale": "WS",
+      "characters": 1,
+      "hero_face_pct": 12,
+      "min_face_pct": 12,
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 16.46,
+          "move": "pushThrough"
+        },
+        {
+          "t": 18.41,
+          "move": "speedWhip"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "strips",
+          "t": 17.2,
+          "event": "Pops heavy gold frame free"
+        },
+        {
+          "word": "locked",
+          "t": 19.7,
+          "event": "Tests locked service door handle"
+        }
+      ],
+      "signs": [
+        "EXIT"
+      ],
+      "palette_hues": [
+        "slate_stair",
+        "gold_frame",
+        "amber_lamp",
+        "teal_door"
+      ],
+      "camera_path": "pushThrough -> speedWhip"
+    },
+    {
+      "id": "s06_doorknob_and_sauvet",
+      "start": 20.36,
+      "end": 30.84,
+      "duration": 10.48,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 16,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 20.36,
+          "move": "followObject"
+        },
+        {
+          "t": 22.31,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 24.26,
+          "move": "orbit"
+        },
+        {
+          "t": 26.21,
+          "move": "tiltUp"
+        },
+        {
+          "t": 28.16,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 30.11,
+          "move": "followObject"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "twists",
+          "t": 20.36,
+          "event": "Twists brass doorknob apart"
+        },
+        {
+          "word": "Sauvet",
+          "t": 23.26,
+          "event": "Plumber Sauvet walks in & unlocks door"
+        },
+        {
+          "word": "pizza",
+          "t": 29.78,
+          "event": "Painting slides out flat like pizza box"
+        }
+      ],
+      "signs": [
+        "EXIT"
+      ],
+      "palette_hues": [
+        "slate_stair",
+        "brass_gold",
+        "green_plumber",
+        "sky_courtyard"
+      ],
+      "camera_path": "followObject -> pullBackReveal -> orbit -> tiltUp -> foregroundWipe"
+    },
+    {
+      "id": "s07_wait_beat_twist",
+      "start": 30.84,
+      "end": 44.38,
+      "duration": 13.54,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 22,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 30.84,
+          "move": "hardCut"
+        },
+        {
+          "t": 32.64,
+          "move": "pushThrough"
+        },
+        {
+          "t": 34.59,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 36.54,
+          "move": "orbit"
+        },
+        {
+          "t": 38.49,
+          "move": "followObject"
+        },
+        {
+          "t": 40.44,
+          "move": "irisReveal"
+        },
+        {
+          "t": 42.39,
+          "move": "pushThrough"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "Wait",
+          "t": 30.84,
+          "event": "Hard cut #1 on empty wall shock"
+        },
+        {
+          "word": "shrug",
+          "t": 37.46,
+          "event": "Guards & manager simultaneous shrug"
+        },
+        {
+          "word": "photographers",
+          "t": 38.7,
+          "event": "Managers wave camera crew past"
+        }
+      ],
+      "signs": [
+        "BRB PHOTOS?",
+        "MUSEUM SECURITY 100% SAFE"
+      ],
+      "palette_hues": [
+        "crimson_wall",
+        "purple_suit",
+        "teal_uniform",
+        "amber_lamp"
+      ],
+      "camera_path": "hardCut -> pushThrough -> pullBackReveal -> orbit -> followObject -> irisReveal"
+    },
+    {
+      "id": "s08_trunk_and_analogy",
+      "start": 44.38,
+      "end": 53.62,
+      "duration": 9.24,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 44.38,
+          "move": "orbit"
+        },
+        {
+          "t": 46.33,
+          "move": "tiltUp"
+        },
+        {
+          "t": 48.28,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 50.23,
+          "move": "followObject"
+        },
+        {
+          "t": 52.18,
+          "move": "pullBackReveal"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "trunk",
+          "t": 44.38,
+          "event": "Tucks portrait inside wooden trunk"
+        },
+        {
+          "word": "ladder",
+          "t": 46.88,
+          "event": "Worker with ladder & clipboard waved through"
+        }
+      ],
+      "signs": [
+        "EXIT"
+      ],
+      "palette_hues": [
+        "wood_brown",
+        "amber_lamp",
+        "teal_uniform",
+        "cobalt_window"
+      ],
+      "camera_path": "orbit -> tiltUp -> foregroundWipe -> followObject -> pullBackReveal"
+    },
+    {
+      "id": "s09_callback_tourists",
+      "start": 53.62,
+      "end": 57.58,
+      "duration": 3.96,
+      "scale": "MS",
+      "characters": 4,
+      "hero_face_pct": 14,
+      "min_face_pct": 7,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 53.62,
+          "move": "hardCut"
+        },
+        {
+          "t": 55.52,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 57.47,
+          "move": "pullBackReveal"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "Today",
+          "t": 53.62,
+          "event": "Hard cut #2 to packed gallery crowd"
+        },
+        {
+          "word": "pegs",
+          "t": 56.96,
+          "event": "Tourists snap 4 empty iron pegs"
+        }
+      ],
+      "signs": [
+        "SALON CARRE / LOUVRE 1911",
+        "NO FLASH"
+      ],
+      "palette_hues": [
+        "crimson_wall",
+        "gold_frame",
+        "teal_uniform",
+        "amber_lamp"
+      ],
+      "camera_path": "hardCut -> pullBackReveal"
+    }
+  ]
+}

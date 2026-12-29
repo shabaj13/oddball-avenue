@@ -1,0 +1,377 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v4",
+  "status": "planned_requires_licensed_wavs",
+  "duration_s": 57.58,
+  "sfx_count": 46,
+  "sfx_hits_per_10s": 7.99,
+  "cues": [
+    {
+      "t": 0.08,
+      "word": "steals",
+      "type": "cloth_rustle",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 1.72,
+      "word": "pegs",
+      "type": "metal_tick",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 2.48,
+      "word": "smock",
+      "type": "whoosh_soft",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 3.16,
+      "word": "You",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 4.66,
+      "word": "hides",
+      "type": "wood_creak",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 5.86,
+      "word": "closet",
+      "type": "door_shut",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 7.0,
+      "word": "broom",
+      "type": "sweep_swish",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 7.06,
+      "word": "Monday",
+      "type": "clock_tick",
+      "role": "ambience",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 7.72,
+      "word": "morning",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 8.36,
+      "word": "strolls",
+      "type": "footsteps_soft",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 10.56,
+      "word": "smock",
+      "type": "cloth_snap",
+      "role": "accent",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 11.54,
+      "word": "laugh",
+      "type": "chuckle_short",
+      "role": "joke",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 14.5,
+      "word": "Relax",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 15.88,
+      "word": "thief",
+      "type": "rimshot_light",
+      "role": "joke",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 16.46,
+      "word": "Downstairs",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 17.2,
+      "word": "strips",
+      "type": "wood_clack",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 18.0,
+      "word": "frame",
+      "type": "thud_soft",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 19.7,
+      "word": "locked",
+      "type": "latch_rattle",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 20.36,
+      "word": "twists",
+      "type": "metal_turn",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 21.0,
+      "word": "Sauvet",
+      "type": "footsteps_soft",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 21.02,
+      "word": "doorknob",
+      "type": "screw_creak",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 22.6,
+      "word": "hands",
+      "type": "part_pop",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 23.26,
+      "word": "Just",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 26.12,
+      "word": "unlocks",
+      "type": "key_turn_click",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 26.76,
+      "word": "door",
+      "type": "hinge_open",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 27.48,
+      "word": "famous",
+      "type": "slide_soft",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 29.78,
+      "word": "pizza",
+      "type": "comic_boing_soft",
+      "role": "joke",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 30.16,
+      "word": "box",
+      "type": "whoosh_soft",
+      "role": "accent",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 30.84,
+      "word": "Wait",
+      "type": "hard_cut_hit",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 32.3,
+      "word": "gone",
+      "type": "record_dip_soft",
+      "role": "joke",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 32.96,
+      "word": "28",
+      "type": "clock_chime",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 34.34,
+      "word": "stare",
+      "type": "low_hum_pulse",
+      "role": "ambience",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 35.38,
+      "word": "blank",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 37.0,
+      "word": "photoshoot",
+      "type": "camera_shutter",
+      "role": "accent",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 37.46,
+      "word": "shrug",
+      "type": "cloth_rustle",
+      "role": "joke",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 38.34,
+      "word": "wave",
+      "type": "hand_swish",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 41.0,
+      "word": "2",
+      "type": "latch_click",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 42.32,
+      "word": "Vincenzo",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 44.38,
+      "word": "trunk",
+      "type": "trunk_lid_thud",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 46.44,
+      "word": "grab",
+      "type": "scene_whoosh",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 46.88,
+      "word": "ladder",
+      "type": "wood_clack",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 47.44,
+      "word": "clipboard",
+      "type": "paper_flick",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 48.72,
+      "word": "doors",
+      "type": "hinge_open",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 50.24,
+      "word": "checking",
+      "type": "zip_swish",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 53.62,
+      "word": "Today",
+      "type": "hard_cut_hit",
+      "role": "transition",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    },
+    {
+      "t": 55.84,
+      "word": "photograph",
+      "type": "camera_shutter",
+      "role": "action",
+      "gain_db": -12.0,
+      "duck_db": -4.0
+    }
+  ]
+}

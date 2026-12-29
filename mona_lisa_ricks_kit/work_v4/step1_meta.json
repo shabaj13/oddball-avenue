@@ -1,0 +1,15 @@
+{
+  "voice_id": "am_adam",
+  "voice_model": "kokoro-v1.0-onnx",
+  "voice_settings": {
+    "voice": "am_adam",
+    "speed": 1.0,
+    "lang": "en-us",
+    "sample_rate": 24000
+  },
+  "voice_settings_sha256": "sha256:ef9e1e9e88268abab003cd89bfc0f969e4a7aff59700bc569fe7ea0b6b388bd0",
+  "raw_duration_s": 63.939,
+  "tight_duration_s": 57.81,
+  "aligned_words": 187,
+  "twist_sec_shrug_end": 37.66
+}
