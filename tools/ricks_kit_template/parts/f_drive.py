@@ -53,10 +53,11 @@ def apply(f, st):
     for o_ in NOCEIL: o_.hide_render = True
     c_, s_, e_, col_ = SET_LOOK[setname]
     bg.inputs[0].default_value = hexc(c_); bg.inputs[1].default_value = s_
-    sun.data.energy = e_; sun.data.color = col_
+    # Ricks-safe contrast ratio (bright mean, deep shadows): raise key, cut fill (~15-25% of key).
+    sun.data.energy = e_ * 1.35; sun.data.color = col_
     sx = SET_X[setname]; fill.location = (sx, -9, 4)
-    fill.data.energy = 115 if setname in ('bakery_plaza', 'stadium_track') else 85
-    fill.data.color = (0.88, 0.93, 1.0) if setname in ('bakery_plaza', 'stadium_track') else (0.64, 0.56, 0.96); FXG.location = (sx, 0, 0)
+    fill.data.energy = 42 if setname in ('bakery_plaza', 'stadium_track') else 38
+    fill.data.color = (0.82, 0.89, 1.0) if setname in ('bakery_plaza', 'stadium_track') else (0.58, 0.50, 0.96); FXG.location = (sx, 0, 0)
     animate_sets(f, setname)
 
     C = st['cam']; cam.location = B(C['pos']); d = B(C['look']) - B(C['pos'])
