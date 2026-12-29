@@ -1,9 +1,10 @@
 """Motion QA gate (Rules E5, F2): measures one final or preview render against the Ricks targets.
 
-Usage: python3 tools/qa/motion/qa_motion.py preview.mp4 [--fps 30]
+Usage: python3 tools/qa/motion/qa_motion.py preview.mp4 [--fps 30] [--json]
 Exit code: 0 when all hard motion targets pass, 1 otherwise.
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -16,6 +17,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--fps", type=float, default=30.0)
+    ap.add_argument("--json", action="store_true", help="Emit structured JSON instead of text lines.")
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
     v = os.path.abspath(a.video)
@@ -25,7 +27,11 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="oddtall_motion_") as tmp:
         npz = os.path.join(tmp, "m.npz")
-        subprocess.run([sys.executable, os.path.join(here, "motion.py"), v, npz], check=True)
+        subprocess.run(
+            [sys.executable, os.path.join(here, "motion.py"), v, npz],
+            check=True,
+            stdout=subprocess.DEVNULL if a.json else None,
+        )
         with np.load(npz) as z:
             cols = [str(x) for x in z["cols"]]
             data = np.array(z["data"])
@@ -82,9 +88,47 @@ def main() -> int:
         ("pull-back frames %", 100 * np.mean(D["scale"] < 0.9992), ">=", 14),
     ]
     fails = 0
+    checks = []
+    for name, val, op, tgt in res:
+        good = bool(val >= tgt if op == ">=" else val <= tgt)
+        fails += not good
+        rule = "E5" if any(w in name for w in ("moving", "dead")) else "F2"
+        checks.append({
+            "rule": rule,
+            "metric": name,
+            "value": round(float(val), 2),
+            "target": f"{op} {tgt}",
+            "pass": good,
+            "strict_only": False,
+        })
+    for name, val, op, tgt in advisory:
+        good = bool(val >= tgt)
+        checks.append({
+            "rule": "F2",
+            "metric": name,
+            "value": round(float(val), 2),
+            "target": f"{op} {tgt}",
+            "pass": good,
+            "strict_only": True,
+        })
+
+    if a.json:
+        payload = {
+            "domain": "motion",
+            "video": v,
+            "duration_s": round(float(dur), 3),
+            "frames": int(N),
+            "fps": FPS,
+            "composition_events": len(ev),
+            "hard_cuts": ev.count("cut"),
+            "checks": checks,
+            "pass": fails == 0,
+        }
+        print(json.dumps(payload, indent=2))
+        return 0 if not fails else 1
+
     for name, val, op, tgt in res:
         good = val >= tgt if op == ">=" else val <= tgt
-        fails += not good
         print(f"{'PASS' if good else 'FAIL'}  {name:30s} {val:7.2f}   (target {op} {tgt})")
     for name, val, op, tgt in advisory:
         good = val >= tgt

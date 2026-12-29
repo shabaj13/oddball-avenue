@@ -8,14 +8,33 @@ Commands:
   python tools/ricks_cli.py qa     <project> --video <mp4> [--strict]
 """
 import argparse
+import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 QA_GATE = ROOT / "tools" / "qa" / "qa_gate.py"
+
+
+def _find_blender() -> str:
+    env_bin = os.environ.get("BLENDER_PATH") or os.environ.get("BLENDER")
+    if env_bin and Path(env_bin).is_file():
+        return env_bin
+    which_bin = shutil.which("blender")
+    if which_bin:
+        return which_bin
+    for candidate in (
+        r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe",
+        r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe",
+        "/Applications/Blender.app/Contents/MacOS/Blender",
+        "/usr/bin/blender",
+    ):
+        if Path(candidate).is_file():
+            return candidate
+    return env_bin or "blender"
 
 
 def _run(cmd, cwd=None):
@@ -41,7 +60,7 @@ def cmd_proxy(a):
     out = proj / "work" / "proxy"
     out.mkdir(parents=True, exist_ok=True)
     _run([
-        BLENDER, "-b", "-P", bdir / "scene.py", "--",
+        _find_blender(), "-b", "-P", bdir / "scene.py", "--",
         "--data", bdir / "data", "--out", out,
         "--frames", a.frames, "--engine", "WORKBENCH", "--scale", "0.5",
     ])
@@ -53,7 +72,7 @@ def cmd_render(a):
     out = proj / "work" / "frames"
     out.mkdir(parents=True, exist_ok=True)
     cmd = [
-        BLENDER, "-b", "-P", bdir / "scene.py", "--",
+        _find_blender(), "-b", "-P", bdir / "scene.py", "--",
         "--data", bdir / "data", "--out", out,
         "--frames", a.frames, "--engine", "EEVEE",
         "--scale", str(a.scale), "--samples", str(a.samples),
@@ -111,6 +130,36 @@ def cmd_qa(a):
             cmd += ["--script", str(alt)]
     else:
         cmd += ["--script", str(script_p)]
+    sheet_p = proj / "work" / "qa_contact_sheet.png"
+    sheet_p.parent.mkdir(parents=True, exist_ok=True)
+    cmd += ["--sheet", str(sheet_p)]
+
+    # Infer twist timestamp (H4) from render.json or shots.json when available
+    twist_sec = a.twist_sec
+    if twist_sec is None:
+        rm_p = proj / "render.json"
+        if rm_p.is_file():
+            try:
+                rm = json.loads(rm_p.read_text(encoding="utf-8"))
+                if isinstance(rm.get("twist_sec"), (int, float)):
+                    twist_sec = float(rm["twist_sec"])
+            except Exception:
+                pass
+    if twist_sec is None:
+        sh_p = proj / "shots.json"
+        if sh_p.is_file():
+            try:
+                sh = json.loads(sh_p.read_text(encoding="utf-8"))
+                for s in sh.get("shots") or []:
+                    if isinstance(s, dict) and "twist" in str(s.get("id", "")).lower():
+                        if isinstance(s.get("start"), (int, float)):
+                            twist_sec = float(s["start"])
+                            break
+            except Exception:
+                pass
+    if twist_sec is not None:
+        cmd += ["--twist-sec", str(twist_sec)]
+
     for flag, fname in (
         ("--words", "work/words.json"),
         ("--captions", "work/captions.ass"),
@@ -119,6 +168,8 @@ def cmd_qa(a):
         ("--assets", "assets.json"),
         ("--sources", "sources.json"),
         ("--frames-json", "blender/data/frames.json"),
+        ("--cache-manifest", "blender/data/cache_manifest.json"),
+        ("--cam-log", "blender/data/cam_log.json"),
     ):
         p = proj / fname
         if p.is_file():
@@ -163,6 +214,7 @@ def main():
     p.add_argument("project")
     p.add_argument("--video", required=True)
     p.add_argument("--fps", type=int, default=30)
+    p.add_argument("--twist-sec", type=float, default=None)
     p.add_argument("--strict", action="store_true")
     p.set_defaults(fn=cmd_qa)
 

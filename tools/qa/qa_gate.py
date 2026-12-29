@@ -11,7 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import qa_audio
+import qa_camera
 import qa_captions
+import qa_cast
 import qa_look
 import qa_script
 import qa_still
@@ -120,7 +122,7 @@ def check_motion(video: str, motion_script: str, fps: int = 30, skip: bool = Fal
         }
     try:
         proc = subprocess.run(
-            [sys.executable, str(motion_script), video, "--fps", str(fps)],
+            [sys.executable, str(motion_script), video, "--fps", str(fps), "--json"],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -137,7 +139,7 @@ def check_motion(video: str, motion_script: str, fps: int = 30, skip: bool = Fal
                     "I1",
                     "motion_qa_run",
                     f"{type(exc).__name__}: {exc}",
-                    "motion QA exits with parseable checks",
+                    "motion QA emits valid JSON",
                     False,
                 )
             ],
@@ -145,40 +147,25 @@ def check_motion(video: str, motion_script: str, fps: int = 30, skip: bool = Fal
         }
 
     checks = []
-    output = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    for line in output.splitlines():
-        match = re.match(
-            r"^(PASS|FAIL|ok|LOW)\s+(.+?)\s+(-?\d+(?:\.\d+)?)\s+\((?:target|advisory)\s*([<>]=?)\s*(-?\d+(?:\.\d+)?)\)",
-            line.strip(),
-        )
-        if not match:
-            continue
-        status, name, val, op, tgt = match.groups()
-        metric = name.strip()
-        rule = "E5" if any(word in metric for word in ("moving", "dead")) else "F2"
-        checks.append(
-            _make_check(
-                rule,
-                metric,
-                float(val),
-                f"{op} {tgt}",
-                status in ("PASS", "ok"),
-                strict_only=status in ("ok", "LOW"),
-            )
-        )
-
-    if not checks:
-        detail = output.strip()[-400:] or "no stdout/stderr"
+    stdout = (proc.stdout or "").strip()
+    stderr = (proc.stderr or "").strip()
+    try:
+        payload = json.loads(stdout)
+        if not isinstance(payload, dict) or not isinstance(payload.get("checks"), list):
+            raise ValueError("missing checks[] array in qa_motion JSON output")
+        checks = payload["checks"]
+    except Exception as exc:
+        detail = (stderr or stdout)[-400:] or str(exc)
         checks.append(
             _make_check(
                 "I1",
-                "motion_qa_run",
-                f"exit {proc.returncode}: {detail}",
-                "motion QA exits with parseable checks",
+                "motion_qa_json_contract",
+                f"exit {proc.returncode}: {type(exc).__name__}: {detail}",
+                "valid JSON {checks: [...]} from qa_motion.py --json",
                 False,
             )
         )
-    elif proc.returncode != 0 and all(c["pass"] for c in checks):
+    if checks and proc.returncode != 0 and all(c.get("pass") for c in checks):
         checks.append(
             _make_check(
                 "I1",
@@ -194,7 +181,7 @@ def check_motion(video: str, motion_script: str, fps: int = 30, skip: bool = Fal
         "motion_script": str(motion_script),
         "returncode": proc.returncode,
         "checks": checks,
-        "pass": all(c["pass"] for c in checks if not c["strict_only"]),
+        "pass": all(c.get("pass") for c in checks if not c.get("strict_only")),
     }
 
 
@@ -297,13 +284,31 @@ def check_manifests(shots_p, render_p, assets_p, sources_p, strict: bool):
                 "non-empty object",
                 isinstance(seeds, dict) and len(seeds) > 0,
             )
+            luma_ov = r.get("luma_override")
             add(
                 "I2",
                 "render_json.luma_override",
-                bool(isinstance(r.get("luma_override"), dict)),
+                bool(isinstance(luma_ov, dict)),
                 "object present",
-                isinstance(r.get("luma_override"), dict),
+                isinstance(luma_ov, dict),
             )
+            if isinstance(luma_ov, dict) and luma_ov.get("enabled"):
+                reason_ok = _is_filled(luma_ov.get("reason"))
+                add(
+                    "G1",
+                    "luma_override.reason_present",
+                    bool(reason_ok),
+                    "non-empty justification required when enabled",
+                    reason_ok,
+                )
+                min_ov = _to_float(luma_ov.get("min_mean_luma"))
+                add(
+                    "G1",
+                    "luma_override.min_mean_luma_floor",
+                    min_ov,
+                    ">= 0.25 (logged moody/night floor)",
+                    min_ov is not None and min_ov >= 0.25,
+                )
             notes = r.get("notes")
             add(
                 "I2",
@@ -486,7 +491,21 @@ def check_manifests(shots_p, render_p, assets_p, sources_p, strict: bool):
                     )
                 )
                 bad_events = sum(1 for x in shot_dicts if len(_events(x)) < 2)
+                missing_hero_pct = sum(1 for x in shot_dicts if _to_float(x.get("hero_face_pct")) is None)
+                small_hero_pct = sum(
+                    1
+                    for x in shot_dicts
+                    if _to_float(x.get("hero_face_pct")) is not None and _to_float(x.get("hero_face_pct")) < 8.0
+                )
+                small_min_pct = sum(
+                    1
+                    for x in shot_dicts
+                    if _to_float(x.get("min_face_pct")) is not None and _to_float(x.get("min_face_pct")) < 6.0
+                )
                 add("D4", "shots_3plus_chars_pct", round(crowd, 1), ">= 25%", crowd >= 25.0)
+                add("D4", "shots_hero_face_under_8pct", small_hero_pct, "0", small_hero_pct == 0)
+                add("F7", "shots_min_face_under_6pct", small_min_pct, "0", small_min_pct == 0)
+                add("D4", "shots_missing_hero_face_pct", missing_hero_pct, "0", missing_hero_pct == 0, strict_only=True)
                 add("E2", "shots_missing_mandatory_layers", bad_layers, "0", bad_layers == 0)
                 add("E2", "shots_with_A_pct", round(a_pct, 1), ">= 60%", a_pct >= 60.0)
                 add("E3", "shots_under_2_events", bad_events, "0", bad_events == 0)
@@ -622,6 +641,8 @@ def main():
     ap.add_argument("--sources")
     ap.add_argument("--sheet")
     ap.add_argument("--frames-json")
+    ap.add_argument("--cache-manifest")
+    ap.add_argument("--cam-log")
     ap.add_argument("--twist-sec", type=float)
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--motion-script", default=str(DEFAULT_MOTION_QA))
@@ -632,8 +653,8 @@ def main():
     luma_min, luma_max, hard_min, hard_max = 0.58, 0.70, 0.45, 0.78
     override_min = _luma_from_render(a.render_meta)
     if override_min is not None:
-        luma_min = override_min
-        hard_min = min(hard_min, luma_min - 0.12)
+        luma_min = max(0.25, override_min)
+        hard_min = min(hard_min, max(0.16, luma_min - 0.12))
 
     sections = [
         run_section(
@@ -649,8 +670,10 @@ def main():
             lambda: check_motion(a.video, a.motion_script, a.fps, skip=a.skip_motion),
         ),
         run_section("audio", lambda: qa_audio.run_audio_qa(a.video)),
-        run_section("look", lambda: qa_look.run_look_qa(a.video, a.fps, luma_min, luma_max, hard_min, hard_max)),
+        run_section("look", lambda: qa_look.run_look_qa(a.video, a.fps, luma_min, luma_max, hard_min, hard_max, a.frames_json)),
         run_section("still", lambda: qa_still.run_still_qa(a.video, a.sheet, True, a.frames_json)),
+        run_section("cast", lambda: qa_cast.run_cast_qa(a.frames_json, a.cache_manifest, a.render_meta, a.shots, a.fps)),
+        run_section("camera", lambda: qa_camera.run_camera_qa(a.cam_log, a.fps, a.frames_json)),
         run_section(
             "manifests",
             lambda: check_manifests(a.shots, a.render_meta, a.assets, a.sources, a.strict),

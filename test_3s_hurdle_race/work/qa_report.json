@@ -308,6 +308,7 @@
     {
       "domain": "look",
       "video": "d:\\Oddball Avenue\\episodes\\OA_Test3s_HurdleRace_V241_9x16.mp4",
+      "face_luma_source": "upper_neutral_proxy",
       "checks": [
         {
           "rule": "G1",
@@ -388,7 +389,7 @@
       "domain": "still",
       "video": "d:\\Oddball Avenue\\episodes\\OA_Test3s_HurdleRace_V241_9x16.mp4",
       "total_frames": 90,
-      "sheet": null,
+      "sheet": "D:\\Oddball Avenue\\test_3s_hurdle_race\\work\\qa_contact_sheet.png",
       "checks": [
         {
           "rule": "I4",
@@ -411,6 +412,172 @@
           "metric": "actors_missing_faceBox",
           "value": 0,
           "target": "0",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "domain": "cast",
+      "checks": [
+        {
+          "rule": "D11",
+          "metric": "cache_manifest_present",
+          "value": true,
+          "target": "present for --strict",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D11",
+          "metric": "browser_version_pinned",
+          "value": true,
+          "target": "logged non-empty version",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D11",
+          "metric": "toon_js_hash_present",
+          "value": true,
+          "target": ">= 12 hex chars",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D11",
+          "metric": "design_hash_matches_cache",
+          "value": true,
+          "target": "matches cache_manifest toon_js_sha256_12",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D11",
+          "metric": "export_scale_ok",
+          "value": 1.87,
+          "target": ">= 1.5 (target 1.87)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D2",
+          "metric": "cast_palette_unique_tops",
+          "value": true,
+          "target": "distinct primary top hex per actor",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D9",
+          "metric": "frames_json_present",
+          "value": true,
+          "target": "present for --strict",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D11",
+          "metric": "frames_json_placements",
+          "value": 270,
+          "target": "> 0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D7",
+          "metric": "feet_anchor_coverage_pct",
+          "value": 100.0,
+          "target": ">= 90%",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D7",
+          "metric": "contact_shadow_enabled_pct",
+          "value": 100.0,
+          "target": "100%",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D6",
+          "metric": "expression_coverage_pct",
+          "value": 100.0,
+          "target": ">= 95%",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D9",
+          "metric": "facebox_present_count",
+          "value": 270,
+          "target": "> 0 for --strict",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "D9",
+          "metric": "facebox_out_of_safe_zone",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "domain": "camera",
+      "cam_log": "D:\\Oddball Avenue\\test_3s_hurdle_race\\blender\\data\\frames.json",
+      "frames": 90,
+      "checks": [
+        {
+          "rule": "F9",
+          "metric": "cam_log_present",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D7",
+          "metric": "max_cam_elevation_deg",
+          "value": 3.53,
+          "target": "<= 15.0 deg",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D10",
+          "metric": "max_stage_yaw_deg",
+          "value": 5.84,
+          "target": "<= 60.0 deg",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F9",
+          "metric": "out_of_bounds_frames",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F4",
+          "metric": "rapid_direction_reversals_lt_0_4s",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F5",
+          "metric": "speed_whips_per_10s",
+          "value": 0.0,
+          "target": "<= 1.0",
           "pass": true,
           "strict_only": false
         }
@@ -699,6 +866,30 @@
           "target": ">= 25%",
           "pass": true,
           "strict_only": false
+        },
+        {
+          "rule": "D4",
+          "metric": "shots_hero_face_under_8pct",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F7",
+          "metric": "shots_min_face_under_6pct",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D4",
+          "metric": "shots_missing_hero_face_pct",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": true
         },
         {
           "rule": "E2",
