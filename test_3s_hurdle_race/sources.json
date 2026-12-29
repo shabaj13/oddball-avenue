@@ -1,0 +1,12 @@
+{
+  "episode_id": "test_3s_hurdle_race_v241",
+  "sources": [
+    {
+      "claim": "Original fictional R&D animation test (test_3s_hurdle_race_v241); no historical or living-person claims.",
+      "source_type": "internal_rd_test",
+      "url": "local://test_3s_hurdle_race",
+      "access_date": "2026-12-29",
+      "quote": "Non-narration 3s daylight action technical test (passes G1 luma 0.657, 4.0 hues, p98=245.7, motion 6/7 100% moving, 51.13% moving area)."
+    }
+  ]
+}

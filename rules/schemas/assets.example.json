@@ -1,0 +1,8 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v2",
+  "assets": [
+    {"type": "font", "file": "work/LilitaOne.ttf", "license": "SIL Open Font License 1.1", "credit_required": false},
+    {"type": "music", "file": "audio/bed.wav", "license": "local-original", "credit_required": false},
+    {"type": "sfx", "file": "sfx/*.wav", "license": "local-original-48khz", "credit_required": false}
+  ]
+}

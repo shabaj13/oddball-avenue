@@ -1,0 +1,47 @@
+{
+  "episode_id": "test_3s_hurdle_race_v241",
+  "fps": 30,
+  "total_frames": 90,
+  "unique_signs": [
+    "110M HURDLES",
+    "FINISH",
+    "TRACK 1"
+  ],
+  "shots": [
+    {
+      "id": "hurdle_sprint_and_finish",
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3.0,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 14,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "jump",
+          "frame": 27,
+          "event": "Racers clear hurdle; Hurdle 2 topples with dust burst"
+        },
+        {
+          "word": "finish",
+          "frame": 61,
+          "event": "Lead runner breaks crimson FINISH ribbon"
+        }
+      ],
+      "signs": [
+        "110M HURDLES",
+        "FINISH",
+        "TRACK 1"
+      ],
+      "camera_path": "fast_tracking_dolly"
+    }
+  ]
+}

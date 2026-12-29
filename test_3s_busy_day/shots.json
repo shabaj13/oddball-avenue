@@ -1,0 +1,47 @@
+{
+  "episode_id": "test_3s_busy_day_v241",
+  "fps": 30,
+  "total_frames": 90,
+  "unique_signs": [
+    "BAKERY",
+    "COFFEE",
+    "OPEN"
+  ],
+  "shots": [
+    {
+      "id": "plaza_busy_beat",
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3.0,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 15,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "walk",
+          "frame": 10,
+          "event": "Sam walks past bakery with coffee"
+        },
+        {
+          "word": "wave",
+          "frame": 50,
+          "event": "Mia waves & Leo reacts"
+        }
+      ],
+      "signs": [
+        "BAKERY",
+        "COFFEE",
+        "OPEN"
+      ],
+      "camera_path": "smooth_daylight_orbit"
+    }
+  ]
+}

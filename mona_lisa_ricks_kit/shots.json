@@ -1,0 +1,241 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v3",
+  "fps": 30,
+  "total_frames": 1229,
+  "unique_signs": [
+    "SALON CARRE / LOUVRE 1911",
+    "MUSEUM SECURITY 100% SAFE",
+    "EXIT",
+    "BRB PHOTOS?"
+  ],
+  "shots": [
+    {
+      "id": "hook_salon_carre",
+      "start": 0.0,
+      "end": 5.32,
+      "duration": 5.32,
+      "scale": "MS",
+      "characters": 1,
+      "hero_face_pct": 16,
+      "min_face_pct": 12,
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "In",
+          "frame": 6,
+          "event": "Opening push-in on Bobby and framed Mona Lisa"
+        },
+        {
+          "word": "apron.",
+          "frame": 140,
+          "event": "Smug expression shift on apron line"
+        }
+      ],
+      "signs": [
+        "SALON CARRE"
+      ],
+      "camera_path": "continuous_push_in"
+    },
+    {
+      "id": "unhook_painting",
+      "start": 5.32,
+      "end": 10.6,
+      "duration": 5.28,
+      "scale": "CU",
+      "characters": 1,
+      "hero_face_pct": 26,
+      "min_face_pct": 18,
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "bored.",
+          "frame": 195,
+          "event": "Half-lidded bored expression"
+        },
+        {
+          "word": "poster.",
+          "frame": 280,
+          "event": "Empty backboard revealed"
+        }
+      ],
+      "signs": [
+        "BRB PHOTOS?"
+      ],
+      "camera_path": "slow_drift_right"
+    },
+    {
+      "id": "security_brag",
+      "start": 10.6,
+      "end": 16.5,
+      "duration": 5.9,
+      "scale": "MS",
+      "characters": 2,
+      "hero_face_pct": 17,
+      "min_face_pct": 10,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "Relax,",
+          "frame": 325,
+          "event": "Richie hands-on-hips confidence pose"
+        },
+        {
+          "word": "us.",
+          "frame": 470,
+          "event": "Bobby sweat-drop peek behind Richie"
+        }
+      ],
+      "signs": [
+        "MUSEUM SECURITY 100% SAFE"
+      ],
+      "camera_path": "orbit_reveal"
+    },
+    {
+      "id": "locked_exit_door",
+      "start": 16.5,
+      "end": 23.0,
+      "duration": 6.5,
+      "scale": "MS",
+      "characters": 2,
+      "hero_face_pct": 15,
+      "min_face_pct": 10,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "locked.",
+          "frame": 530,
+          "event": "Bobby stuck at closed exit door"
+        },
+        {
+          "word": "microwave!",
+          "frame": 660,
+          "event": "Timmy opens door with wrench/key"
+        }
+      ],
+      "signs": [
+        "EXIT"
+      ],
+      "camera_path": "pan_to_doorway"
+    },
+    {
+      "id": "empty_wall_28h",
+      "start": 23.0,
+      "end": 28.5,
+      "duration": 5.5,
+      "scale": "MS",
+      "characters": 1,
+      "hero_face_pct": 18,
+      "min_face_pct": 14,
+      "layers": [
+        "B",
+        "F",
+        "G",
+        "D"
+      ],
+      "visual_events": [
+        {
+          "word": "28",
+          "frame": 715,
+          "event": "Jack deadpan with coffee by empty frame"
+        },
+        {
+          "word": "photos.",
+          "frame": 820,
+          "event": "Camera glides past BRB note"
+        }
+      ],
+      "signs": [
+        "BRB PHOTOS?"
+      ],
+      "camera_path": "lateral_glide"
+    },
+    {
+      "id": "richie_shock_twist",
+      "start": 28.5,
+      "end": 34.0,
+      "duration": 5.5,
+      "scale": "CU",
+      "characters": 1,
+      "hero_face_pct": 28,
+      "min_face_pct": 20,
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "Wait...",
+          "frame": 865,
+          "event": "Beat pause before shock"
+        },
+        {
+          "word": "Earth?!",
+          "frame": 970,
+          "event": "Sunglasses flip up, wide shock pupils"
+        }
+      ],
+      "signs": [
+        "MUSEUM SECURITY 100% SAFE"
+      ],
+      "camera_path": "fast_push_in"
+    },
+    {
+      "id": "closet_payoff",
+      "start": 34.0,
+      "end": 40.98,
+      "duration": 6.98,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "closet",
+          "frame": 1030,
+          "event": "Bobby smug in wood closet with portrait"
+        },
+        {
+          "word": "wall.",
+          "frame": 1185,
+          "event": "Final deadpan callback at empty wall"
+        }
+      ],
+      "signs": [
+        "SALON CARRE",
+        "BRB PHOTOS?"
+      ],
+      "camera_path": "pull_back_resolve"
+    }
+  ]
+}

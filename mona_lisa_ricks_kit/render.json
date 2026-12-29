@@ -1,0 +1,46 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v3",
+  "version": "v3",
+  "kit_version": "2.4.1",
+  "git_commit": "9cdf050",
+  "script_hash": "sha256:3aaba948d0dda8c993e0cd05b4ca378d009c50316b786d5d420d032166d7ceb7",
+  "timed_duration_s": 40.98,
+  "voice_id": "kokoro_am_adam_ep7_v1",
+  "voice_model": "kokoro-v1.0-onnx",
+  "voice_settings_sha256": "sha256:f3790a9afc7dbda2f294d4cc856531b66be7f8bfd66c825e214ab24765c1f1a8",
+  "voice_approval_date": "2026-12-26",
+  "design_sheet_hash": "sha256:6f2b39303f24efbb227434f6bc3ad234327026dd9cf406e80976ed231e2bc660",
+  "candidate_titles": [
+    "The Man Who Stole the Mona Lisa With a $10 Apron",
+    "Why Louvre Security Couldn't Stop One Painter",
+    "The Heist That Nobody Noticed for 28 Hours"
+  ],
+  "copycat_search_date": "2026-12-29",
+  "competing_titles": [],
+  "music_track": "audio/mix.wav",
+  "music_license": "local-original",
+  "music_source_url": "local://mona_lisa_ricks_kit/audio/mix.wav",
+  "sfx_count": 11,
+  "seeds": {
+    "world": 11,
+    "particles": 101,
+    "camera_drift": 7
+  },
+  "proxy_path": "mona_lisa_ricks_kit/work/proxy.mp4",
+  "master_path": "episodes/OA_Ep7_MonaLisaHeist_RicksKit_Blender_V3_9x16.mp4",
+  "monetization_flag": true,
+  "monetization_note": "Historical 1911 museum theft framed as public-record story; no actionable theft how-to.",
+  "luma_override": {
+    "enabled": true,
+    "min_mean_luma": 0.28,
+    "reason": "Moody museum velvet interior + AgX filmic grade with rain-lit twilight Paris street."
+  },
+  "notes": [
+    "Ep7 Blender V3 upgrades V2 audio mono->stereo (-14.0 LUFS, TP <= -2.0 dBTP), adds explicit BT.709 tags, and lifts white-face luminance p98 >= 235.",
+    "Known legacy cut limitations logged honestly: 107 words / 17-word hook / 2.69 w/s / 5.32s hook end / 6.82s comp change / 2.7 SFX per 10s require script rewrite + new VO + re-edit to pass --strict.",
+    "Master V2 preserved untouched per rule I5."
+  ],
+  "qa_report_path": "mona_lisa_ricks_kit/work/qa_report_v3.json",
+  "fps": 30,
+  "created_at": "2026-12-29T21:10:00+05:30"
+}

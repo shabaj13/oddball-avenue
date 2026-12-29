@@ -1,0 +1,73 @@
+{
+  "episode_id": "test_3s_busy_day_v241",
+  "version": "v241",
+  "kit_version": "2.4.1",
+  "git_commit": "9cdf050",
+  "script_hash": "sha256:cb13e632446059c25ed61529973d3fee5ef8ec33994f05369b1b30462a7e9940",
+  "timed_duration_s": 3.0,
+  "voice_id": "none_non_narration_test",
+  "voice_model": "non-narration-sfx-only",
+  "voice_settings_sha256": "sha256:49cc3b2188abe10bbb0daedc045f66822101ce68bab389253a71c0103001671e",
+  "voice_approval_date": "2026-12-29",
+  "design_sheet_hash": "sha256:49d268139848ffb490ced3b286a3f5aeb94dbe21f6ed33f9100087b69d74a3c8",
+  "browser_version": "159.0.4402.78",
+  "cache_stats": {
+    "frames": 90,
+    "placements": 270,
+    "total_unique_cards": 227,
+    "combined_cache_hit_rate_pct": 58,
+    "body_cache_hit_rate_pct": 55.9,
+    "face_cache_hit_rate_pct": 60
+  },
+  "cast_palette": {
+    "sam": {
+      "top": "#f2be35",
+      "hatCol": "#2b5280",
+      "print": null,
+      "shoes": "#232630"
+    },
+    "mia": {
+      "top": "#1e8a84",
+      "hatCol": null,
+      "print": "#ffd166",
+      "shoes": "#242730"
+    },
+    "leo": {
+      "top": "#e05a4f",
+      "hatCol": null,
+      "print": "#74f2ff",
+      "shoes": "#2b3042"
+    }
+  },
+  "candidate_titles": [
+    "Sunlit Bakery & Coffee Plaza Look Test (3s)",
+    "Oddball Avenue Bright Daylight G1 Test",
+    "Split-Card 58% Cache Hit Demo"
+  ],
+  "copycat_search_date": "2026-12-29",
+  "competing_titles": [],
+  "music_track": "audio/mix.wav",
+  "music_license": "local-original",
+  "music_source_url": "local://test_3s_busy_day/audio/mix.wav",
+  "sfx_count": 3,
+  "seeds": {
+    "world": 42,
+    "particles": 108,
+    "camera_drift": 9
+  },
+  "proxy_path": "episodes/OA_Test3s_BusyDay_V241_9x16.mp4",
+  "master_path": "episodes/OA_Test3s_BusyDay_V241_9x16.mp4",
+  "monetization_flag": false,
+  "monetization_note": "Internal R&D look/animation technical test (not for public upload).",
+  "luma_override": {
+    "enabled": false,
+    "min_mean_luma": 0.58,
+    "reason": "Bright sunlit daylight scene \u2014 passes G1 directly (mean luma 0.659)."
+  },
+  "notes": [
+    "Non-narration 3s daylight look & acting technical test (passes G1 luma 0.659, 4.0 hues, p98=244.5, 58.0% cache hit rate)."
+  ],
+  "qa_report_path": "test_3s_busy_day/work/qa_report.json",
+  "fps": 30,
+  "created_at": "2026-12-29T21:10:00+05:30"
+}

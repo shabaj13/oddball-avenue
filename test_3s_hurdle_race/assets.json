@@ -1,0 +1,32 @@
+{
+  "episode_id": "test_3s_hurdle_race_v241",
+  "assets": [
+    {
+      "name": "LilitaOne.ttf",
+      "type": "font",
+      "file": "work/LilitaOne.ttf",
+      "source_url": "https://fonts.google.com/specimen/Lilita+One",
+      "license": "SIL Open Font License 1.1",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    },
+    {
+      "name": "test_3s_hurdle_race mix audio",
+      "type": "audio_mix",
+      "file": "audio/mix.wav",
+      "source_url": "local://test_3s_hurdle_race/audio/mix.wav",
+      "license": "local-original",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    },
+    {
+      "name": "Toon Character Rig",
+      "type": "code",
+      "file": "blender/web/toon.js",
+      "source_url": "local://test_3s_hurdle_race/blender/web/toon.js",
+      "license": "local-original",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    }
+  ]
+}

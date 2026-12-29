@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v3",
+  "sources": [
+    {
+      "claim": "Vincenzo Peruggia walked out of the Louvre with the Mona Lisa hidden beneath a painter's smock on August 21, 1911.",
+      "source_type": "historical_archive",
+      "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+      "access_date": "2026-12-29",
+      "quote": "Peruggia hid inside the Louvre overnight and walked out the next morning with the painting hidden beneath his coat."
+    },
+    {
+      "claim": "The theft went unnoticed for over 24 hours because museum staff initially assumed the painting was taken to be photographed.",
+      "source_type": "historical_archive",
+      "url": "https://en.wikipedia.org/wiki/Mona_Lisa#Theft",
+      "access_date": "2026-12-29",
+      "quote": "Initially, museum officials assumed the painting had been removed for photography before discovering it had been stolen."
+    }
+  ]
+}

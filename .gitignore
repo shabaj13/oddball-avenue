@@ -1,0 +1,41 @@
+# Secrets & environment
+.env
+.env.*
+*.key
+*.pem
+*secret*
+# Story location doc whose filename contains "secret" (not a credential)
+!locations/04_mr_zero_secret_lab.md
+
+# Raw licensed voiceovers & temp renders (Rule J5)
+**/Voiceovers/
+**/raw_voice*.wav
+**/voice*.wav
+**/voice*.mp3
+**/lines/*.wav
+**/lines_fit/*.wav
+**/work/frames/
+**/work/frames_*/
+**/work/*stills*/
+**/work/bench_*/
+**/work/proxy/
+node_modules/
+__pycache__/
+*.pyc
+
+# Generated export caches & intermediate render/QA artifacts
+**/blender/data/cards/
+**/blender/data/frames.json
+**/work/qa_*.png
+**/work/*safe_sheet*
+**/work/*vs*sheet*
+**/work/blend_strip*.png
+**/work/pose_sheet*.png
+**/work/stills*/
+**/work/*.jpg
+**/work/*.png
+# Rendered MP4 deliverables kept locally / outside Git (contact sheets & manifests remain tracked)
+*.mp4
+studio/out/
+demos/
+*.png.raw.png

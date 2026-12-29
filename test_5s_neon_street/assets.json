@@ -1,0 +1,32 @@
+{
+  "episode_id": "test_5s_neon_street_v24",
+  "assets": [
+    {
+      "name": "LilitaOne.ttf",
+      "type": "font",
+      "file": "work/LilitaOne.ttf",
+      "source_url": "https://fonts.google.com/specimen/Lilita+One",
+      "license": "SIL Open Font License 1.1",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    },
+    {
+      "name": "test_5s_neon_street mix audio",
+      "type": "audio_mix",
+      "file": "audio/mix.wav",
+      "source_url": "local://test_5s_neon_street/audio/mix.wav",
+      "license": "local-original",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    },
+    {
+      "name": "Toon Character Rig",
+      "type": "code",
+      "file": "blender/web/toon.js",
+      "source_url": "local://test_5s_neon_street/blender/web/toon.js",
+      "license": "local-original",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    }
+  ]
+}

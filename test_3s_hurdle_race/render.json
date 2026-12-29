@@ -1,0 +1,73 @@
+{
+  "episode_id": "test_3s_hurdle_race_v241",
+  "version": "v241",
+  "kit_version": "2.4.1",
+  "git_commit": "9cdf050",
+  "script_hash": "sha256:78375ec22af5c61941e81164ac3a1c0ff7e5b5b305137f4746abe658715d2bf2",
+  "timed_duration_s": 3.0,
+  "voice_id": "none_non_narration_test",
+  "voice_model": "non-narration-sfx-only",
+  "voice_settings_sha256": "sha256:49cc3b2188abe10bbb0daedc045f66822101ce68bab389253a71c0103001671e",
+  "voice_approval_date": "2026-12-29",
+  "design_sheet_hash": "sha256:9bd45f34ec264faf9a96bb00487ab0932bbfd31a20571bf0d26c9943e7717516",
+  "browser_version": "159.0.4402.78",
+  "cache_stats": {
+    "frames": 90,
+    "placements": 270,
+    "total_unique_cards": 377,
+    "combined_cache_hit_rate_pct": 30.2,
+    "body_cache_hit_rate_pct": 12.6,
+    "face_cache_hit_rate_pct": 47.8
+  },
+  "cast_palette": {
+    "sam": {
+      "top": "#f2be35",
+      "hatCol": "#265082",
+      "print": null,
+      "shoes": "#222632"
+    },
+    "mia": {
+      "top": "#1c8c86",
+      "hatCol": null,
+      "print": "#ffd166",
+      "shoes": "#222632"
+    },
+    "leo": {
+      "top": "#e05a4f",
+      "hatCol": null,
+      "print": "#74f2ff",
+      "shoes": "#2b3042"
+    }
+  },
+  "candidate_titles": [
+    "Sunlit Olympic Hurdle Race Test (3s)",
+    "Oddball Avenue Dynamic Track & Finish Ribbon Test",
+    "Hurdle Topple & Dust Burst Physics Demo"
+  ],
+  "copycat_search_date": "2026-12-29",
+  "competing_titles": [],
+  "music_track": "audio/mix.wav",
+  "music_license": "local-original",
+  "music_source_url": "local://test_3s_hurdle_race/audio/mix.wav",
+  "sfx_count": 3,
+  "seeds": {
+    "world": 42,
+    "particles": 108,
+    "camera_drift": 9
+  },
+  "proxy_path": "episodes/OA_Test3s_HurdleRace_V241_9x16.mp4",
+  "master_path": "episodes/OA_Test3s_HurdleRace_V241_9x16.mp4",
+  "monetization_flag": false,
+  "monetization_note": "Internal R&D look/animation technical test (not for public upload).",
+  "luma_override": {
+    "enabled": false,
+    "min_mean_luma": 0.58,
+    "reason": "Bright sunlit stadium daylight \u2014 passes G1 directly (mean luma 0.657)."
+  },
+  "notes": [
+    "Non-narration 3s daylight action technical test (passes G1 luma 0.657, 4.0 hues, p98=245.7, motion 6/7 100% moving, 51.13% moving area)."
+  ],
+  "qa_report_path": "test_3s_hurdle_race/work/qa_report.json",
+  "fps": 30,
+  "created_at": "2026-12-29T21:10:00+05:30"
+}

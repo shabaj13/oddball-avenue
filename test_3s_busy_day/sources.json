@@ -1,0 +1,12 @@
+{
+  "episode_id": "test_3s_busy_day_v241",
+  "sources": [
+    {
+      "claim": "Original fictional R&D animation test (test_3s_busy_day_v241); no historical or living-person claims.",
+      "source_type": "internal_rd_test",
+      "url": "local://test_3s_busy_day",
+      "access_date": "2026-12-29",
+      "quote": "Non-narration 3s daylight look & acting technical test (passes G1 luma 0.659, 4.0 hues, p98=244.5, 58.0% cache hit rate)."
+    }
+  ]
+}

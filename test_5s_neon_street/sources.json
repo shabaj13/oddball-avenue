@@ -1,0 +1,12 @@
+{
+  "episode_id": "test_5s_neon_street_v24",
+  "sources": [
+    {
+      "claim": "Original fictional R&D animation test (test_5s_neon_street_v24); no historical or living-person claims.",
+      "source_type": "internal_rd_test",
+      "url": "local://test_5s_neon_street",
+      "access_date": "2026-12-29",
+      "quote": "Non-narration 5s look/rig technical test (dual body+face cards, fake mirrored puddle reflections, 55.1% combined cache hit rate)."
+    }
+  ]
+}

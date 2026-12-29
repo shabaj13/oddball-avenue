@@ -1,0 +1,42 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v2",
+  "version": "v2",
+  "kit_version": "2.4.1",
+  "git_commit": "REPLACE_WITH_COMMIT_SHA",
+  "script_hash": "sha256:REPLACE_WITH_SCRIPT_SHA256",
+  "timed_duration_s": 40.98,
+  "voice_id": "approved_narrator_id",
+  "voice_model": "kokoro-v1.0-onnx",
+  "voice_settings_sha256": "sha256:REPLACE_WITH_SETTINGS_SHA256",
+  "voice_approval_date": "2026-12-26",
+  "design_sheet_hash": "sha256:REPLACE_WITH_SHEET_SHA256",
+  "candidate_titles": [
+    "The Man Who Stole the Mona Lisa With a $10 Apron",
+    "Why Louvre Security Couldn't Stop One Painter",
+    "The Heist That Nobody Noticed for 28 Hours"
+  ],
+  "copycat_search_date": "2026-12-29",
+  "competing_titles": [],
+  "music_track": "audio/bed.wav",
+  "music_license": "local-original",
+  "music_source_url": "local://audio/bed.wav",
+  "sfx_count": 11,
+  "seeds": {
+    "world": 11,
+    "particles": 101,
+    "camera_drift": 7
+  },
+  "proxy_path": "work/proxy.mp4",
+  "master_path": "episodes/episode_master.mp4",
+  "monetization_flag": true,
+  "monetization_note": "Historical 1911 museum theft framed as public-record story; no actionable theft how-to.",
+  "luma_override": {
+    "enabled": true,
+    "min_mean_luma": 0.28,
+    "reason": "Moody museum velvet interior + AgX filmic grade with rain-lit twilight Paris street."
+  },
+  "notes": [],
+  "qa_report_path": "reports/episode_slug/qa_report.json",
+  "fps": 30,
+  "created_at": "2026-12-29T17:20:00+05:30"
+}

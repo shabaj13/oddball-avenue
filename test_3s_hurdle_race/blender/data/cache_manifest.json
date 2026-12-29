@@ -1,0 +1,36 @@
+{
+  "kit_version": "2.4.0",
+  "browser_version": "159.0.4402.78",
+  "toon_js_sha256_12": "9bd45f34ec26",
+  "export_scale": 1.87,
+  "cast_palette": {
+    "sam": {
+      "top": "#f2be35",
+      "hatCol": "#265082",
+      "print": null,
+      "shoes": "#222632"
+    },
+    "mia": {
+      "top": "#1c8c86",
+      "hatCol": null,
+      "print": "#ffd166",
+      "shoes": "#222632"
+    },
+    "leo": {
+      "top": "#e05a4f",
+      "hatCol": null,
+      "print": "#74f2ff",
+      "shoes": "#2b3042"
+    }
+  },
+  "frames": 90,
+  "placements": 270,
+  "unique_body_cards": 236,
+  "body_cache_hit_rate_pct": 12.6,
+  "unique_face_cards": 141,
+  "face_cache_hit_rate_pct": 47.8,
+  "total_unique_cards": 377,
+  "combined_cache_hit_rate_pct": 30.2,
+  "export_seconds": 44.66,
+  "sec_per_unique_card": 0.1185
+}

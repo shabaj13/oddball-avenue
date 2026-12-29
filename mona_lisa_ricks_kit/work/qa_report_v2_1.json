@@ -1,0 +1,625 @@
+{
+  "rules_version": "2.1.0",
+  "video": "d:\\Oddball Avenue\\episodes\\OA_Ep7_MonaLisaHeist_RicksKit_Blender_V2_9x16.mp4",
+  "strict": false,
+  "overall": "FAIL",
+  "fail_count": 6,
+  "fails": [
+    {
+      "domain": "motion",
+      "rule": "F2",
+      "metric": "composition change every s",
+      "value": 6.82,
+      "target": "<= 2.2",
+      "pass": false,
+      "strict_only": false
+    },
+    {
+      "domain": "manifests",
+      "rule": "C10",
+      "metric": "sfx_hits_per_10s",
+      "value": 2.7,
+      "target": "6-10 (8 +/-2)",
+      "pass": false,
+      "strict_only": false
+    },
+    {
+      "domain": "script",
+      "rule": "B1",
+      "metric": "word_count",
+      "value": 107,
+      "target": "150-240",
+      "pass": false,
+      "strict_only": false
+    },
+    {
+      "domain": "script",
+      "rule": "B2",
+      "metric": "hook_line_words",
+      "value": 17,
+      "target": "9-14",
+      "pass": false,
+      "strict_only": false
+    },
+    {
+      "domain": "timing",
+      "rule": "B1",
+      "metric": "speech_pace_wps",
+      "value": 2.69,
+      "target": "3.4-4.0 (hard 3.0-4.3)",
+      "pass": false,
+      "strict_only": false
+    },
+    {
+      "domain": "timing",
+      "rule": "B2",
+      "metric": "hook_end_s",
+      "value": 5.32,
+      "target": "<= 3.2 s (hard 3.5)",
+      "pass": false,
+      "strict_only": false
+    }
+  ],
+  "sections": [
+    {
+      "domain": "motion",
+      "checks": [
+        {
+          "rule": "E5",
+          "metric": "anything moving %",
+          "value": 100.0,
+          "target": ">= 95",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "E5",
+          "metric": "local (non-camera) moving %",
+          "value": 99.84,
+          "target": ">= 91",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "E5",
+          "metric": "dead frames %",
+          "value": 0.0,
+          "target": "<= 4.5",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "E5",
+          "metric": "longest dead stretch s",
+          "value": 0.0,
+          "target": "<= 0.7",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "E5",
+          "metric": "avg moving area %",
+          "value": 34.39,
+          "target": ">= 30",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F2",
+          "metric": "composition change every s",
+          "value": 6.82,
+          "target": "<= 2.2",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "F2",
+          "metric": "hard cuts",
+          "value": 0.0,
+          "target": "<= 2",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F2",
+          "metric": "camera roll frames %",
+          "value": 66.04,
+          "target": ">= 25",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "F2",
+          "metric": "pull-back frames %",
+          "value": 33.39,
+          "target": ">= 14",
+          "pass": true,
+          "strict_only": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "domain": "audio",
+      "video": "d:\\Oddball Avenue\\episodes\\OA_Ep7_MonaLisaHeist_RicksKit_Blender_V2_9x16.mp4",
+      "checks": [
+        {
+          "rule": "C7",
+          "metric": "integrated_lufs",
+          "value": -14.9,
+          "target": "-14.0 +/-0.5 (hard -15.5..-13.0)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C7",
+          "metric": "integrated_lufs_tight",
+          "value": -14.9,
+          "target": "-14.0 +/-0.5",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "C7",
+          "metric": "short_term_max_lufs",
+          "value": -13.3,
+          "target": "<= -11.0 (hard -10.0)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C7",
+          "metric": "true_peak_dbfs",
+          "value": -2.0,
+          "target": "<= -2.0 dBTP (hard -1.0)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C7",
+          "metric": "true_peak_tight",
+          "value": -2.0,
+          "target": "<= -2.0 dBTP",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "C7",
+          "metric": "lra_lu",
+          "value": 2.5,
+          "target": "<= 8.0 LU",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C7",
+          "metric": "tail_last_50ms_db",
+          "value": -31.06,
+          "target": "<= -20 dBFS fade-out",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "domain": "look",
+      "video": "d:\\Oddball Avenue\\episodes\\OA_Ep7_MonaLisaHeist_RicksKit_Blender_V2_9x16.mp4",
+      "checks": [
+        {
+          "rule": "G1",
+          "metric": "mean_luma_excl_captions",
+          "value": 0.337,
+          "target": "0.28-0.70",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G1",
+          "metric": "min_sampled_luma",
+          "value": 0.3,
+          "target": ">= 0.16",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G1",
+          "metric": "max_sampled_luma",
+          "value": 0.409,
+          "target": "<= 0.78",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G2",
+          "metric": "median_hue_families",
+          "value": 3.0,
+          "target": "4-5 (hard >= 3)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G2",
+          "metric": "median_hue_families_tight",
+          "value": 3.0,
+          "target": ">= 4",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "D3",
+          "metric": "white_face_p98_luminance",
+          "value": 232.2,
+          "target": ">= 235 / 255",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "D3",
+          "metric": "white_face_p98_tight",
+          "value": 232.2,
+          "target": ">= 235 / 255",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "F8",
+          "metric": "flash_in_first_1s",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F8",
+          "metric": "max_flashes_per_1s_strobe",
+          "value": 0,
+          "target": "<= 3 Hz",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "domain": "still",
+      "video": "d:\\Oddball Avenue\\episodes\\OA_Ep7_MonaLisaHeist_RicksKit_Blender_V2_9x16.mp4",
+      "total_frames": 1229,
+      "sheet": null,
+      "checks": [
+        {
+          "rule": "I4",
+          "metric": "frozen_frame_count",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "domain": "manifests",
+      "checks": [
+        {
+          "rule": "I2",
+          "metric": "render_json.episode_id",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.kit_version",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.script_hash",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.voice",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.seeds",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.music_license",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.candidate_titles",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "I2",
+          "metric": "render_json.copycat_search_date",
+          "value": true,
+          "target": "present",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "J4",
+          "metric": "render_json.monetization_flag_present",
+          "value": true,
+          "target": "boolean set",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C1",
+          "metric": "render_json.voice_locked",
+          "value": true,
+          "target": "id+model+hash",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "C10",
+          "metric": "sfx_hits_per_10s",
+          "value": 2.7,
+          "target": "6-10 (8 +/-2)",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "C10",
+          "metric": "sfx_hits_per_10s_tight",
+          "value": 2.7,
+          "target": "6-10",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "A8",
+          "metric": "sources_json.count",
+          "value": 1,
+          "target": ">= 1",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "E1",
+          "metric": "shots_json_present",
+          "value": false,
+          "target": "required for --strict",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "C8",
+          "metric": "assets_missing_license",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "domain": "script",
+      "script": "d:\\Oddball Avenue\\mona_lisa_ricks_kit\\work\\script_check.txt",
+      "checks": [
+        {
+          "rule": "B1",
+          "metric": "word_count",
+          "value": 107,
+          "target": "150-240",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "B1",
+          "metric": "word_count_tight",
+          "value": 107,
+          "target": "150-240",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "B2",
+          "metric": "hook_line_words",
+          "value": 17,
+          "target": "9-14",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "B5",
+          "metric": "banned_phrase_hits",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "B6",
+          "metric": "lines_over_18_words",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "B6",
+          "metric": "lines_with_bad_tts_punct",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "B6",
+          "metric": "homographs_to_verify",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "B4",
+          "metric": "quoted_jokes_over_8_words",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "domain": "timing",
+      "words": "d:\\Oddball Avenue\\mona_lisa_ricks_kit\\work\\words.json",
+      "checks": [
+        {
+          "rule": "B1",
+          "metric": "timed_duration_s",
+          "value": 40.24,
+          "target": "40.0-65.0 (hard 38.0-65.5)",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "B1",
+          "metric": "timed_duration_tight",
+          "value": 40.24,
+          "target": "40.0-65.0 s",
+          "pass": true,
+          "strict_only": true
+        },
+        {
+          "rule": "B1",
+          "metric": "speech_pace_wps",
+          "value": 2.69,
+          "target": "3.4-4.0 (hard 3.0-4.3)",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "B1",
+          "metric": "speech_pace_tight",
+          "value": 2.69,
+          "target": "3.4-4.0 w/s",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "B2",
+          "metric": "hook_end_s",
+          "value": 5.32,
+          "target": "<= 3.2 s (hard 3.5)",
+          "pass": false,
+          "strict_only": false
+        },
+        {
+          "rule": "B2",
+          "metric": "hook_end_tight",
+          "value": 5.32,
+          "target": "<= 3.2 s",
+          "pass": false,
+          "strict_only": true
+        },
+        {
+          "rule": "H4",
+          "metric": "twist_position_pct",
+          "value": 71.8,
+          "target": "60-75%",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "H4",
+          "metric": "twist_position_tight",
+          "value": 71.8,
+          "target": "60-75%",
+          "pass": true,
+          "strict_only": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "domain": "captions",
+      "captions": "d:\\Oddball Avenue\\mona_lisa_ricks_kit\\work\\captions.ass",
+      "checks": [
+        {
+          "rule": "G5",
+          "metric": "cue_count",
+          "value": 107,
+          "target": "> 0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "F6",
+          "metric": "cues_outside_y_1250_1400",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G5",
+          "metric": "cues_over_2_words",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G5",
+          "metric": "cues_overflow_chars_gt_22",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G5",
+          "metric": "overlapping_cues",
+          "value": 0,
+          "target": "0",
+          "pass": true,
+          "strict_only": false
+        },
+        {
+          "rule": "G5",
+          "metric": "max_word_sync_drift_ms",
+          "value": 5.0,
+          "target": "<= 80 ms",
+          "pass": true,
+          "strict_only": false
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

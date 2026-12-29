@@ -1,0 +1,32 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v2",
+  "fps": 30,
+  "total_frames": 1230,
+  "unique_signs": [
+    "SALON CARRÉ / LOUVRE • PARIS • 1911",
+    "MUSEUM SECURITY / 100% UNSTOPPABLE",
+    "EXIT / DO NOT STEAL ART",
+    "DON'T TOUCH / (SERIOUSLY)",
+    "NO FLASH / THANK YOU",
+    "SOUVENIRS / PARIS 1911"
+  ],
+  "shots": [
+    {
+      "id": "hook_mona",
+      "start": 0.0,
+      "end": 2.8,
+      "duration": 2.8,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 18,
+      "min_face_pct": 9,
+      "layers": ["A", "B", "F", "G"],
+      "visual_events": [
+        {"word": "In", "frame": 6, "event": "Vincenzo mid-scrub on frame edge"},
+        {"word": "Mona", "frame": 68, "event": "Frame wobble + eye-lock to lens"}
+      ],
+      "signs": ["SALON CARRÉ", "NO FLASH"],
+      "camera_path": "fast_push_in_to_slow_drift"
+    }
+  ]
+}

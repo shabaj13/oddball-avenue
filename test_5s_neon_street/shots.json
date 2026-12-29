@@ -1,0 +1,47 @@
+{
+  "episode_id": "test_5s_neon_street_v24",
+  "fps": 30,
+  "total_frames": 150,
+  "unique_signs": [
+    "NOODLES 24H",
+    "OPEN",
+    "METRO"
+  ],
+  "shots": [
+    {
+      "id": "neon_walk_and_react",
+      "start": 0.0,
+      "end": 5.0,
+      "duration": 5.0,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 14,
+      "min_face_pct": 8,
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "visual_events": [
+        {
+          "word": "start",
+          "frame": 12,
+          "event": "Sam walks across wet crosswalk"
+        },
+        {
+          "word": "react",
+          "frame": 75,
+          "event": "Mia and Leo staggered glance + hop reaction"
+        }
+      ],
+      "signs": [
+        "NOODLES 24H",
+        "OPEN",
+        "METRO"
+      ],
+      "camera_path": "continuous_dolly_push_and_orbit"
+    }
+  ]
+}

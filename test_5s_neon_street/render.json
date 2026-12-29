@@ -1,0 +1,73 @@
+{
+  "episode_id": "test_5s_neon_street_v24",
+  "version": "v24",
+  "kit_version": "2.4.1",
+  "git_commit": "9cdf050",
+  "script_hash": "sha256:4aa09e833eda16affce4101338548fed0f70baf7cbcbaa476aada9a2c3f0b9a2",
+  "timed_duration_s": 5.0,
+  "voice_id": "none_non_narration_test",
+  "voice_model": "non-narration-sfx-only",
+  "voice_settings_sha256": "sha256:49cc3b2188abe10bbb0daedc045f66822101ce68bab389253a71c0103001671e",
+  "voice_approval_date": "2026-12-29",
+  "design_sheet_hash": "sha256:aa18875d40db43fadf9c406c85c5ffe78287f797808d8410f7043fb216b71845",
+  "browser_version": "159.0.4402.78",
+  "cache_stats": {
+    "frames": 150,
+    "placements": 450,
+    "total_unique_cards": 404,
+    "combined_cache_hit_rate_pct": 55.1,
+    "body_cache_hit_rate_pct": 47.6,
+    "face_cache_hit_rate_pct": 62.7
+  },
+  "cast_palette": {
+    "sam": {
+      "top": "#f2be35",
+      "hatCol": "#2b5280",
+      "print": null,
+      "shoes": "#1f242e"
+    },
+    "mia": {
+      "top": "#1f8a85",
+      "hatCol": null,
+      "print": "#ffd166",
+      "shoes": "#22242c"
+    },
+    "leo": {
+      "top": "#e05a4f",
+      "hatCol": null,
+      "print": "#74f2ff",
+      "shoes": "#2b3042"
+    }
+  },
+  "candidate_titles": [
+    "Rain-Soaked Neon Street Dual-Card Rig Test (5s)",
+    "Oddball Avenue V24 Split Body+Face Card Test",
+    "Puddle Reflection & AgX Calibration Test"
+  ],
+  "copycat_search_date": "2026-12-29",
+  "competing_titles": [],
+  "music_track": "audio/mix.wav",
+  "music_license": "local-original",
+  "music_source_url": "local://test_5s_neon_street/audio/mix.wav",
+  "sfx_count": 4,
+  "seeds": {
+    "world": 42,
+    "particles": 108,
+    "camera_drift": 9
+  },
+  "proxy_path": "episodes/OA_Test5s_NeonStreet_V24_9x16.mp4",
+  "master_path": "episodes/OA_Test5s_NeonStreet_V24_9x16.mp4",
+  "monetization_flag": false,
+  "monetization_note": "Internal R&D look/animation technical test (not for public upload).",
+  "luma_override": {
+    "enabled": true,
+    "min_mean_luma": 0.22,
+    "reason": "Night rain-soaked neon street look test; mean luma 0.271 with emissive signs and white-face p98 = 243.2."
+  },
+  "notes": [
+    "Non-narration 5s look/rig technical test (dual body+face cards, fake mirrored puddle reflections, 55.1% combined cache hit rate)."
+  ],
+  "qa_report_path": "test_5s_neon_street/work/qa_report.json",
+  "fps": 30,
+  "created_at": "2026-12-29T21:10:00+05:30"
+}

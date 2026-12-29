@@ -1,0 +1,32 @@
+{
+  "episode_id": "ep7_mona_lisa_ricks_kit_v3",
+  "assets": [
+    {
+      "name": "LilitaOne.ttf",
+      "type": "font",
+      "file": "work/LilitaOne.ttf",
+      "source_url": "https://fonts.google.com/specimen/Lilita+One",
+      "license": "SIL Open Font License 1.1",
+      "license_date": "2026-12-26",
+      "credit_required": false
+    },
+    {
+      "name": "Ep7 Mix Audio",
+      "type": "audio_mix",
+      "file": "audio/mix.wav",
+      "source_url": "local://mona_lisa_ricks_kit/audio/mix.wav",
+      "license": "local-original",
+      "license_date": "2026-12-28",
+      "credit_required": false
+    },
+    {
+      "name": "Toon Character Rig",
+      "type": "code",
+      "file": "blender/web/toon.js",
+      "source_url": "local://mona_lisa_ricks_kit/blender/web/toon.js",
+      "license": "local-original",
+      "license_date": "2026-12-28",
+      "credit_required": false
+    }
+  ]
+}
