@@ -1,0 +1,96 @@
+{
+  "episode_id": "ep9_pudding_guy_v1",
+  "version": "v1",
+  "kit_version": "2.4.1",
+  "git_commit": "d64e819",
+  "script_hash": "sha256:0bc40ff8d942e8289767b21cd4a7ec0d31fb317ca6d5763255161a116bce0213",
+  "timed_duration_s": 61.0,
+  "twist_sec": 40.1,
+  "voice_id": "am_adam",
+  "voice_model": "kokoro-v1.0-onnx",
+  "voice_settings_sha256": "sha256:ef9e1e9e88268abab003cd89bfc0f969e4a7aff59700bc569fe7ea0b6b388bd0",
+  "voice_approval_date": "2026-12-29",
+  "design_sheet_hash": "sha256:cd0e79c3617f0624e55c858c9d1e815a022b44fde1288f2eb5f18a484da79a7a",
+  "candidate_titles": [
+    "The Pudding Guy Who Got 1,253,000 Free Airline Miles",
+    "Why One Grocery Coupon Broke an Airline Promotion",
+    "How 12,150 Pudding Cups Paid for Flights Around the World"
+  ],
+  "copycat_search_date": "pending",
+  "competing_titles": [],
+  "music_track": "pending_licensed_track",
+  "music_license": "pending-selection",
+  "music_source_url": "pending",
+  "sfx_count": 49,
+  "seeds": {
+    "world": 909,
+    "particles": 919,
+    "camera_drift": 97
+  },
+  "views_exported": [
+    "V0",
+    "V1L",
+    "V1R",
+    "V2L",
+    "V2R",
+    "V3R",
+    "V4"
+  ],
+  "face_views_exported": [
+    "V0",
+    "V1L",
+    "V1R",
+    "V2L",
+    "V2R"
+  ],
+  "expressions_used": [
+    "awe",
+    "beam",
+    "confused",
+    "deadpan",
+    "determined",
+    "grin",
+    "laugh",
+    "neutral",
+    "proud",
+    "shock",
+    "sly",
+    "smile",
+    "smirk",
+    "smugsmile",
+    "tired",
+    "wince"
+  ],
+  "blend_steps": 4,
+  "back_view_scale": 0.75,
+  "face_tint_map": {},
+  "body_language_used": [
+    "confident",
+    "smug",
+    "thinking",
+    "proud",
+    "tired",
+    "shy"
+  ],
+  "reused_modules": [
+    "shopfront_awning_v1",
+    "brick_row_v1",
+    "signboard_3d_frame_v1"
+  ],
+  "proxy_path": "ep9_pudding_guy/work/proxy.mp4",
+  "master_path": "episodes/OA_Ep9_PuddingGuy_V1_9x16.mp4",
+  "monetization_flag": false,
+  "monetization_note": "Public-record consumer promotion loophole story; no fraud or illegal act.",
+  "luma_override": {
+    "enabled": false,
+    "min_mean_luma": 0.58,
+    "reason": "Bright sunlit grocery/garage/charity daylight sets."
+  },
+  "notes": [
+    "Step 1 complete (VO, words.json, captions.ass, 18-beat snapped action_timeline.json).",
+    "Before final render: complete YouTube copycat search (A7), select licensed music & 49 SFX WAVs (C5/C6), and build 3D sets."
+  ],
+  "qa_report_path": "ep9_pudding_guy/work/qa_report.json",
+  "fps": 30,
+  "created_at": "2026-12-29T22:45:00+05:30"
+}

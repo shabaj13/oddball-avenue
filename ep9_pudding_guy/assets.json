@@ -1,0 +1,23 @@
+{
+  "episode_id": "ep9_pudding_guy_v1",
+  "assets": [
+    {
+      "name": "LilitaOne.ttf",
+      "type": "font",
+      "file": "mona_lisa_ricks_kit/work/LilitaOne.ttf",
+      "source_url": "https://fonts.google.com/specimen/Lilita+One",
+      "license": "SIL Open Font License 1.1",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    },
+    {
+      "name": "character_ext.js",
+      "type": "code",
+      "file": "tools/ricks_kit_template/web/character_ext.js",
+      "source_url": "local://tools/ricks_kit_template/web/character_ext.js",
+      "license": "local-original",
+      "license_date": "2026-12-29",
+      "credit_required": false
+    }
+  ]
+}

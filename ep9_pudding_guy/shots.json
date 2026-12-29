@@ -1,0 +1,570 @@
+{
+  "episode_id": "ep9_pudding_guy_v1",
+  "fps": 30,
+  "total_frames": 1830,
+  "unique_signs": [
+    "SUPERMARKET / 25C SALE",
+    "10 FOR 1,000 MILES",
+    "CHECKOUT 1",
+    "GARAGE",
+    "FOOD BANK"
+  ],
+  "shots": [
+    {
+      "id": "s01_hook_aisle",
+      "start": 0.0,
+      "end": 2.78,
+      "duration": 2.78,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 22,
+      "min_face_pct": 8,
+      "views_used": [
+        "V0",
+        "V1R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 0.0,
+          "move": "pushThrough"
+        },
+        {
+          "t": 1.9,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "clears",
+          "t": 0.08,
+          "event": "David sweeps 10 pudding shelves into cart"
+        },
+        {
+          "word": "free",
+          "t": 2.08,
+          "event": "Paper airplane flies over cart"
+        }
+      ],
+      "signs": [
+        "SUPERMARKET / 25C SALE"
+      ],
+      "camera_path": "pushThrough -> tiltUp"
+    },
+    {
+      "id": "s02_coupon_math",
+      "start": 2.78,
+      "end": 12.68,
+      "duration": 9.9,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "views_used": [
+        "V0",
+        "V1L",
+        "V1R",
+        "V2R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 2.78,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 4.68,
+          "move": "orbit"
+        },
+        {
+          "t": 6.58,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 8.48,
+          "move": "followObject"
+        },
+        {
+          "t": 10.38,
+          "move": "irisReveal"
+        },
+        {
+          "t": 12.28,
+          "move": "pullBackReveal"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "David",
+          "t": 3.2,
+          "event": "Hero named holding giant shelf coupon"
+        },
+        {
+          "word": "12,150",
+          "t": 4.1,
+          "event": "3D stack counter pops above cart"
+        },
+        {
+          "word": "barcodes",
+          "t": 9.54,
+          "event": "Magnifies 10-barcode promo badge"
+        }
+      ],
+      "signs": [
+        "SUPERMARKET / 25C SALE",
+        "10 FOR 1,000 MILES"
+      ],
+      "camera_path": "pullBackReveal -> orbit -> foregroundWipe -> followObject -> irisReveal"
+    },
+    {
+      "id": "s03_checkout_mocks",
+      "start": 12.68,
+      "end": 18.71,
+      "duration": 6.03,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 21,
+      "min_face_pct": 8,
+      "views_used": [
+        "V0",
+        "V1L",
+        "V1R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 12.68,
+          "move": "orbit"
+        },
+        {
+          "t": 14.58,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 16.48,
+          "move": "tiltUp"
+        },
+        {
+          "t": 18.38,
+          "move": "orbit"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "laughs",
+          "t": 13.58,
+          "event": "Cashier points & laughs; David deadpan"
+        },
+        {
+          "word": "whispers",
+          "t": 16.18,
+          "event": "Shopper leans in behind cart"
+        }
+      ],
+      "signs": [
+        "CHECKOUT 1"
+      ],
+      "camera_path": "orbit -> foregroundWipe -> tiltUp"
+    },
+    {
+      "id": "s04_garage_escalation",
+      "start": 18.71,
+      "end": 26.14,
+      "duration": 7.43,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "views_used": [
+        "V0",
+        "V1R",
+        "V2L",
+        "V3R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 18.71,
+          "move": "speedWhip"
+        },
+        {
+          "t": 20.61,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 22.51,
+          "move": "followObject"
+        },
+        {
+          "t": 24.41,
+          "move": "orbit"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "stacks",
+          "t": 19.54,
+          "event": "Crates tower to ceiling"
+        },
+        {
+          "word": "300",
+          "t": 22.9,
+          "event": "Neighbors gawk at 300 bags in driveway"
+        }
+      ],
+      "signs": [
+        "GARAGE"
+      ],
+      "camera_path": "speedWhip -> pullBackReveal -> followObject -> orbit"
+    },
+    {
+      "id": "s05_hallway_joke",
+      "start": 26.14,
+      "end": 29.42,
+      "duration": 3.28,
+      "scale": "MS",
+      "characters": 1,
+      "hero_face_pct": 16,
+      "min_face_pct": 16,
+      "views_used": [
+        "V0",
+        "V1L"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 26.14,
+          "move": "pushThrough"
+        },
+        {
+          "t": 28.04,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "hallway",
+          "t": 26.14,
+          "event": "Opens door into pudding wall"
+        },
+        {
+          "word": "furniture",
+          "t": 28.68,
+          "event": "Sits on pudding-crate couch"
+        }
+      ],
+      "signs": [
+        "GARAGE"
+      ],
+      "camera_path": "pushThrough -> tiltUp"
+    },
+    {
+      "id": "s06_wait_and_charity",
+      "start": 29.42,
+      "end": 35.02,
+      "duration": 5.6,
+      "scale": "CU",
+      "characters": 3,
+      "hero_face_pct": 20,
+      "min_face_pct": 8,
+      "views_used": [
+        "V0",
+        "V1R",
+        "V2R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 29.42,
+          "move": "hardCut"
+        },
+        {
+          "t": 31.22,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 33.12,
+          "move": "orbit"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "Wait",
+          "t": 29.42,
+          "event": "Hard cut #1 confused freeze scan"
+        },
+        {
+          "word": "charity",
+          "t": 32.46,
+          "event": "Hands crates to cheering volunteers"
+        }
+      ],
+      "signs": [
+        "FOOD BANK"
+      ],
+      "camera_path": "hardCut -> pullBackReveal -> orbit"
+    },
+    {
+      "id": "s07_barcode_twist",
+      "start": 35.02,
+      "end": 42.97,
+      "duration": 7.95,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 12,
+      "min_face_pct": 7,
+      "views_used": [
+        "V0",
+        "V1L",
+        "V1R",
+        "V4"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 35.02,
+          "move": "followObject"
+        },
+        {
+          "t": 36.92,
+          "move": "irisReveal"
+        },
+        {
+          "t": 38.82,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 40.72,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 42.62,
+          "move": "followObject"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "peel",
+          "t": 35.32,
+          "event": "Volunteers peel barcodes into cardboard box"
+        },
+        {
+          "word": "receipt",
+          "t": 40.1,
+          "event": "Director stamps giant tax deduction receipt"
+        }
+      ],
+      "signs": [
+        "FOOD BANK"
+      ],
+      "camera_path": "followObject -> irisReveal -> foregroundWipe -> pullBackReveal"
+    },
+    {
+      "id": "s08_miles_payoff",
+      "start": 42.97,
+      "end": 48.04,
+      "duration": 5.07,
+      "scale": "CU",
+      "characters": 2,
+      "hero_face_pct": 22,
+      "min_face_pct": 10,
+      "views_used": [
+        "V0",
+        "V1R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 42.97,
+          "move": "pushThrough"
+        },
+        {
+          "t": 44.87,
+          "move": "orbit"
+        },
+        {
+          "t": 46.77,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "pockets",
+          "t": 42.97,
+          "event": "Tucks golden flyer card in pocket"
+        },
+        {
+          "word": "change",
+          "t": 47.2,
+          "event": "1,253,000 miles ticker slams up"
+        }
+      ],
+      "signs": [
+        "10 FOR 1,000 MILES"
+      ],
+      "camera_path": "pushThrough -> orbit -> tiltUp"
+    },
+    {
+      "id": "s09_analogy_demo",
+      "start": 48.04,
+      "end": 56.54,
+      "duration": 8.5,
+      "scale": "WS",
+      "characters": 3,
+      "hero_face_pct": 11,
+      "min_face_pct": 7,
+      "views_used": [
+        "V0",
+        "V1L",
+        "V1R",
+        "V2R"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 48.04,
+          "move": "orbit"
+        },
+        {
+          "t": 49.94,
+          "move": "foregroundWipe"
+        },
+        {
+          "t": 51.84,
+          "move": "followObject"
+        },
+        {
+          "t": 53.74,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 55.64,
+          "move": "tiltUp"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "coupon",
+          "t": 48.94,
+          "event": "Demonstrates fine print magnifying glass"
+        },
+        {
+          "word": "misses",
+          "t": 53.0,
+          "event": "Airline execs facepalm in unison"
+        }
+      ],
+      "signs": [
+        "CHECKOUT 1",
+        "10 FOR 1,000 MILES"
+      ],
+      "camera_path": "orbit -> foregroundWipe -> followObject -> pullBackReveal -> tiltUp"
+    },
+    {
+      "id": "s10_world_flight_callback",
+      "start": 56.54,
+      "end": 61.0,
+      "duration": 4.46,
+      "scale": "MS",
+      "characters": 3,
+      "hero_face_pct": 15,
+      "min_face_pct": 8,
+      "views_used": [
+        "V0",
+        "V1R",
+        "V4"
+      ],
+      "layers": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G"
+      ],
+      "composition_changes": [
+        {
+          "t": 56.54,
+          "move": "hardCut"
+        },
+        {
+          "t": 58.44,
+          "move": "pullBackReveal"
+        },
+        {
+          "t": 60.34,
+          "move": "pullBackReveal"
+        }
+      ],
+      "visual_events": [
+        {
+          "word": "Today",
+          "t": 56.54,
+          "event": "Hard cut #2 to airport departure gate"
+        },
+        {
+          "word": "cups",
+          "t": 60.38,
+          "event": "David waves holding 25c pudding cup"
+        }
+      ],
+      "signs": [
+        "SUPERMARKET / 25C SALE",
+        "FOOD BANK"
+      ],
+      "camera_path": "hardCut -> pullBackReveal"
+    }
+  ]
+}
