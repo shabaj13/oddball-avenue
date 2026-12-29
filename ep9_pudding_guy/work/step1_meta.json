@@ -1,0 +1,12 @@
+{
+  "episode_id": "ep9_pudding_guy_v1",
+  "voice_id": "am_adam",
+  "voice_model": "kokoro-v1.0-onnx",
+  "voice_settings_sha256": "sha256:ef9e1e9e88268abab003cd89bfc0f969e4a7aff59700bc569fe7ea0b6b388bd0",
+  "raw_duration_s": 66.603,
+  "tight_duration_s": 61.23,
+  "timed_duration_s": 61.0,
+  "hook_end_line_start_s": 2.71,
+  "twist_sec_receipt": 40.1,
+  "aligned_words": 183
+}
