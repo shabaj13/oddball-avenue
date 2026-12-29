@@ -40,7 +40,7 @@ def test_fixture_107_word_script_fails_b1_b2():
     res = qa_script.run_script_qa(str(ep7_script))
     _assert(res["pass"] is False, "107-word script must FAIL qa_script")
     _assert({"B1", "B2"}.issubset(_failing_rules(res)), f"expected B1 & B2 fails, got {_failing_rules(res)}")
-    _assert({"word_count", "hook_line_words"}.issubset(_failing_metrics(res)), f"got {_failing_metrics(res)}")
+    _assert({"word_count", "hook_line_words", "past_tense_verbs_found"}.issubset(_failing_metrics(res)), f"got {_failing_metrics(res)}")
     print("PASS test_fixture_107_word_script_fails_b1_b2")
 
 

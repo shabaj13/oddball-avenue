@@ -15,6 +15,13 @@ BANNED_PATTERNS = [
     r"\bsubscribe\b",
 ]
 HOMOGRAPHS = {"lead", "wind", "read", "live", "tear", "bass", "bow", "minute", "close", "does"}
+# Common past-tense narrative verbs outside quotes (Rule B8 present-tense check)
+PAST_TENSE_VERBS = {
+    "stole", "was", "were", "hid", "strolled", "jammed", "bumped", "twisted",
+    "swung", "stared", "assumed", "borrowed", "kept", "vanished", "walked",
+    "pulled", "opened", "laughed", "grabbed", "found", "slipped", "waved",
+    "stripped", "saw", "went", "took", "came", "made", "gave", "ran",
+}
 
 def run_script_qa(script_path: str) -> dict:
     txt = open(script_path, encoding="utf-8").read().strip()
@@ -33,6 +40,13 @@ def run_script_qa(script_path: str) -> dict:
     long_quotes = [q[0] or q[1] for q in quotes if len((q[0] or q[1]).split()) > 8]
 
     homo_found = sorted({w.lower().strip(".,!?'\"") for w in words if w.lower().strip(".,!?'\"") in HOMOGRAPHS})
+    # Check narration outside quoted dialogue for past-tense verbs (Rule B8)
+    unquoted_txt = re.sub(r'"[^"]*"|“[^”]*”', " ", txt)
+    past_found = sorted({
+        tok.lower()
+        for tok in re.findall(r"[A-Za-z']+", unquoted_txt)
+        if tok.lower() in PAST_TENSE_VERBS
+    })
     hook_words = len(lines[0].split()) if lines else 0
 
     checks = [
@@ -43,6 +57,7 @@ def run_script_qa(script_path: str) -> dict:
         {"rule": "B6", "metric": "lines_over_18_words", "value": len(long_lines), "target": "0", "pass": len(long_lines) == 0, "strict_only": False},
         {"rule": "B6", "metric": "lines_with_bad_tts_punct", "value": bad_punct, "target": "0", "pass": bad_punct == 0, "strict_only": False},
         {"rule": "B6", "metric": "homographs_to_verify", "value": len(homo_found), "target": "0 (found: " + ",".join(homo_found) + ")" if homo_found else "0", "pass": len(homo_found) == 0, "strict_only": True},
+        {"rule": "B8", "metric": "past_tense_verbs_found", "value": len(past_found), "target": "0 (found: " + ",".join(past_found) + ")" if past_found else "0", "pass": len(past_found) == 0, "strict_only": True},
         {"rule": "B4", "metric": "quoted_jokes_over_8_words", "value": len(long_quotes), "target": "0", "pass": len(long_quotes) == 0, "strict_only": False},
     ]
     return {"domain": "script", "script": script_path, "checks": checks, "pass": all(c["pass"] for c in checks if not c["strict_only"])}
