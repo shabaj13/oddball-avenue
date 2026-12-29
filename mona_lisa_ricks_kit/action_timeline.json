@@ -1,0 +1,764 @@
+{
+  "version": "2.0",
+  "episode_id": "ep7_mona_lisa_ricks_kit_v4",
+  "fps": 30,
+  "duration_s": 57.58,
+  "beats": [
+    {
+      "line": 1,
+      "text": "He steals the Mona Lisa off 4 pegs in one smock.",
+      "action_word": "steals",
+      "action_t": 0.08,
+      "hero": {
+        "action": "reach_grab",
+        "arm": "R",
+        "target": "pegs",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "sly",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.4,
+          0.0
+        ],
+        "change_at_word": "steals"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "look_away",
+          "delay_frames": 6,
+          "expr": "bored"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 2,
+      "text": "You see, Vincenzo Peruggia hides inside a Louvre closet overnight on a Monday.",
+      "action_word": "hides",
+      "action_t": 4.66,
+      "hero": {
+        "action": "hide_tuck",
+        "arm": "L",
+        "target": "closet",
+        "duration_frames": 16,
+        "weight": -0.2,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "nervous",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.5,
+          0.2
+        ],
+        "change_at_word": "hides"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "blind_pass",
+          "delay_frames": 5,
+          "expr": "neutral"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 3,
+      "text": "By morning, he strolls into the empty gallery wearing his white smock.",
+      "action_word": "strolls",
+      "action_t": 8.36,
+      "hero": {
+        "action": "walk_confident",
+        "arm": "R",
+        "target": "gallery",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smugsmile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.3,
+          0.0
+        ],
+        "change_at_word": "strolls"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "look_up",
+          "delay_frames": 8,
+          "expr": "bored"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.24
+    },
+    {
+      "line": 4,
+      "text": "The guards laugh, \"Nobody steals art wearing a dirty smock.\"",
+      "action_word": "laugh",
+      "action_t": 11.54,
+      "hero": {
+        "action": "flinch",
+        "arm": "L",
+        "target": "guards",
+        "duration_frames": 10,
+        "weight": -0.2,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "wince",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.3,
+          0.1
+        ],
+        "change_at_word": "laugh"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "laugh_point",
+          "delay_frames": 4,
+          "expr": "laugh"
+        },
+        {
+          "id": "guard2",
+          "action": "laugh_lean",
+          "delay_frames": 6,
+          "expr": "grin"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.7
+    },
+    {
+      "line": 5,
+      "text": "\"Relax, our guards catch every thief.\"",
+      "action_word": "catch",
+      "action_t": 15.16,
+      "hero": {
+        "action": "shrug",
+        "arm": "R",
+        "target": "camera",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "deadpan",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          0.0
+        ],
+        "change_at_word": "catch"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "point_chest",
+          "delay_frames": 5,
+          "expr": "smugsmile"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 1.62
+    },
+    {
+      "line": 6,
+      "text": "Downstairs, he strips off the heavy frame and finds the service door locked.",
+      "action_word": "strips",
+      "action_t": 17.2,
+      "hero": {
+        "action": "pull_frame",
+        "arm": "R",
+        "target": "frame",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "determined",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          -0.2
+        ],
+        "change_at_word": "strips"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 7,
+      "text": "He twists the brass doorknob apart right in his hands.",
+      "action_word": "twists",
+      "action_t": 20.36,
+      "hero": {
+        "action": "twist_pull",
+        "arm": "R",
+        "target": "doorknob",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "wince",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.4,
+          -0.1
+        ],
+        "change_at_word": "twists"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.7
+    },
+    {
+      "line": 8,
+      "text": "Just then, a Louvre plumber named Sauvet walks past and unlocks that door.",
+      "action_word": "walks",
+      "action_t": 24.98,
+      "hero": {
+        "action": "freeze_scan",
+        "arm": "L",
+        "target": "sauvet",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "nervous",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.6,
+          0.0
+        ],
+        "change_at_word": "walks"
+      },
+      "reactors": [
+        {
+          "id": "sauvet",
+          "action": "key_turn",
+          "delay_frames": 4,
+          "expr": "smile"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 9,
+      "text": "The most famous painting on Earth slips out like a flat pizza box.",
+      "action_word": "slips",
+      "action_t": 28.64,
+      "hero": {
+        "action": "tuck_slide",
+        "arm": "L",
+        "target": "coat",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.2,
+          -0.1
+        ],
+        "change_at_word": "slips"
+      },
+      "reactors": [
+        {
+          "id": "sauvet",
+          "action": "wave_bye",
+          "delay_frames": 7,
+          "expr": "neutral"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 10,
+      "text": "Wait, nobody notices it is gone?",
+      "action_word": "nobody",
+      "action_t": 31.2,
+      "hero": {
+        "action": "freeze_scan",
+        "arm": "R",
+        "target": "wall",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "confused",
+        "brows": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "look": [
+          -0.7,
+          0.1
+        ],
+        "change_at_word": "nobody"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "blind_pass",
+          "delay_frames": 6,
+          "expr": "bored"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 1.62
+    },
+    {
+      "line": 11,
+      "text": "For 28 whole hours, guards stare straight at a blank wall.",
+      "action_word": "stare",
+      "action_t": 34.34,
+      "hero": {
+        "action": "tap_foot",
+        "arm": "R",
+        "target": "blank_wall",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "bored",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          0.0
+        ],
+        "change_at_word": "stare"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "scratch_head",
+          "delay_frames": 5,
+          "expr": "confused"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.97
+    },
+    {
+      "line": 12,
+      "text": "A blank wall, a guard, and a shrug.",
+      "action_word": "shrug",
+      "action_t": 37.46,
+      "hero": {
+        "action": "shrug",
+        "arm": "L",
+        "target": "camera",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "deadpan",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.0,
+          0.0
+        ],
+        "change_at_word": "shrug"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "shrug",
+          "delay_frames": 8,
+          "expr": "deadpan"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.16
+    },
+    {
+      "line": 13,
+      "text": "Managers wave photographers past because they expect a routine photoshoot.",
+      "action_word": "wave",
+      "action_t": 38.34,
+      "hero": {
+        "action": "walk_confident",
+        "arm": "R",
+        "target": "doorway",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smirk",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.4,
+          0.0
+        ],
+        "change_at_word": "wave"
+      },
+      "reactors": [
+        {
+          "id": "manager",
+          "action": "wave_through",
+          "delay_frames": 4,
+          "expr": "smile"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 2.7
+    },
+    {
+      "line": 14,
+      "text": "Vincenzo keeps the painting inside a wooden trunk for 2 full years.",
+      "action_word": "keeps",
+      "action_t": 42.84,
+      "hero": {
+        "action": "hide_tuck",
+        "arm": "R",
+        "target": "trunk",
+        "duration_frames": 16,
+        "weight": -0.2,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "sly",
+        "brows": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "look": [
+          -0.3,
+          -0.3
+        ],
+        "change_at_word": "keeps"
+      },
+      "reactors": [],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.24
+    },
+    {
+      "line": 15,
+      "text": "You see, grab a ladder and a clipboard, and guards hold doors open.",
+      "action_word": "grab",
+      "action_t": 46.44,
+      "hero": {
+        "action": "demonstrate",
+        "arm": "L",
+        "target": "clipboard",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "smugsmile",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.2,
+          0.1
+        ],
+        "change_at_word": "grab"
+      },
+      "reactors": [
+        {
+          "id": "guard1",
+          "action": "hold_door",
+          "delay_frames": 6,
+          "expr": "smile"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.51
+    },
+    {
+      "line": 16,
+      "text": "People stop checking pockets the second your shirt looks like a uniform.",
+      "action_word": "stop",
+      "action_t": 49.86,
+      "hero": {
+        "action": "walk_confident",
+        "arm": "R",
+        "target": "crowd",
+        "duration_frames": 12,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "proud",
+        "brows": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "look": [
+          0.3,
+          0.0
+        ],
+        "change_at_word": "stop"
+      },
+      "reactors": [
+        {
+          "id": "visitor1",
+          "action": "nod_pass",
+          "delay_frames": 5,
+          "expr": "neutral"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.24
+    },
+    {
+      "line": 17,
+      "text": "Today, tourists still pack that room just to photograph 4 empty pegs.",
+      "action_word": "photograph",
+      "action_t": 55.84,
+      "hero": {
+        "action": "point_wide",
+        "arm": "R",
+        "target": "pegs",
+        "duration_frames": 14,
+        "weight": 0.35,
+        "squash": [
+          0.0,
+          -0.04,
+          0.08,
+          0.0
+        ]
+      },
+      "face": {
+        "expr": "awe",
+        "brows": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "look": [
+          0.0,
+          0.1
+        ],
+        "change_at_word": "photograph"
+      },
+      "reactors": [
+        {
+          "id": "tourist1",
+          "action": "camera_flash",
+          "delay_frames": 3,
+          "expr": "grin"
+        },
+        {
+          "id": "tourist2",
+          "action": "point_pegs",
+          "delay_frames": 7,
+          "expr": "awe"
+        }
+      ],
+      "secondary": {
+        "blink": true,
+        "weight_shift": 0.3
+      },
+      "duration_s": 3.24
+    }
+  ]
+}

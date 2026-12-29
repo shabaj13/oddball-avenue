@@ -233,6 +233,7 @@ def cmd_qa(a):
         ("--frames-json", "blender/data/frames.json"),
         ("--cache-manifest", "blender/data/cache_manifest.json"),
         ("--cam-log", "blender/data/cam_log.json"),
+        ("--action-timeline", "action_timeline.json"),
     ):
         p = proj / fname
         if p.is_file():

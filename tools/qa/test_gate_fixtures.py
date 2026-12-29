@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 QA_DIR = ROOT / "tools" / "qa"
 sys.path.insert(0, str(QA_DIR))
 
+import qa_acting  # noqa: E402
 import qa_camera  # noqa: E402
 import qa_cast  # noqa: E402
 import qa_gate  # noqa: E402
@@ -234,6 +235,25 @@ def test_fixture_multiview_tint_and_hair_gates():
     print("PASS test_fixture_multiview_tint_and_hair_gates")
 
 
+def test_fixture_static_acting_timeline_fails():
+    with tempfile.TemporaryDirectory() as td:
+        tl = Path(td) / "action_timeline.json"
+        tl.write_text(json.dumps({
+            "fps": 30,
+            "duration_s": 45.0,
+            "beats": [
+                {"line": 1, "action_word": "", "hero": {"action": "stand"}, "face": {"expr": ""}, "reactors": [{"id": "g1", "delay_frames": 0}], "characters": 2, "secondary": {}},
+                {"line": 2, "action_word": "x", "hero": {"action": "wave"}, "face": {"expr": "smile"}, "reactors": [], "characters": 2, "secondary": {}},
+            ],
+        }), encoding="utf-8")
+        res = qa_acting.run_acting_qa(str(tl), fps=30)
+        _assert(res["pass"] is False, "static 2-pose timeline must FAIL qa_acting")
+        m = _failing_metrics(res)
+        for expect in ("action_per_clause_missing", "action_density_s_per_beat", "reactor_zero_delay", "reactor_missing_on_multi_char", "face_change_missing", "idle_motion_missing", "pose_diversity_unique_actions"):
+            _assert(expect in m, f"expected {expect} to fail, got {m}")
+    print("PASS test_fixture_static_acting_timeline_fails")
+
+
 if __name__ == "__main__":
     test_fixture_107_word_script_fails_b1_b2()
     test_fixture_slow_timing_and_late_hook_fail_b1_b2()
@@ -243,4 +263,5 @@ if __name__ == "__main__":
     test_fixture_manifest_face_size_and_luma_override()
     test_fixture_mono_ep7_v2_fails_format()
     test_fixture_multiview_tint_and_hair_gates()
-    print("ALL 8 GATE FIXTURE TESTS PASSED!")
+    test_fixture_static_acting_timeline_fails()
+    print("ALL 9 GATE FIXTURE TESTS PASSED!")
